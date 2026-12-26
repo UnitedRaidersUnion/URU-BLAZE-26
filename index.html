@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URU: BLAZE '26 — Фракционная премия</title>
+    <style>
+        :root {
+            --bg-deep: #07040d;
+            --card-bg: rgba(18, 10, 34, 0.78);
+            --card-border: rgba(168, 85, 247, 0.28);
+            --accent: #a855f7;
+            --accent-bright: #e9d5ff;
+            --accent-glow: rgba(168, 85, 247, 0.45);
+            --text-main: #f5f3ff;
+            --text-muted: #a799c4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 110px;
+        }
+
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: linear-gradient(125deg, #06030c, #180a33, #0c051a, #240d42, #07040d);
+            background-size: 400% 400%;
+            animation: gradientFlow 16s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .forest-horizon {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 190px;
+            z-index: -1;
+            pointer-events: none;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath fill='%23040108' d='M0,220 L0,170 L25,130 L45,175 L70,115 L95,175 L125,95 L155,175 L180,140 L205,180 L240,105 L270,180 L300,135 L330,185 L370,90 L405,185 L435,145 L465,185 L505,110 L540,185 L575,130 L610,180 L650,85 L690,180 L725,140 L760,185 L805,100 L845,185 L880,135 L915,185 L960,95 L1000,185 L1035,145 L1070,185 L1115,105 L1155,185 L1190,130 L1225,180 L1270,90 L1310,180 L1345,140 L1385,185 L1415,120 L1440,175 L1440,220 Z'/%3E%3C/svg%3E") repeat-x bottom;
+            background-size: 1440px 190px;
+            opacity: 0.94;
+        }
+
+        header {
+            text-align: center;
+            padding: 55px 20px 30px;
+        }
+
+        .faction-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            color: var(--accent-bright);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 7vw, 4.5rem);
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            user-select: none;
+            text-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #c084fc, #f472b6, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 12px auto 0;
+            font-size: 0.98rem;
+        }
+
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .king-showcase {
+            margin: 20px auto 45px;
+            background: linear-gradient(145deg, rgba(35, 16, 68, 0.85), rgba(14, 7, 28, 0.92));
+            border: 1px solid rgba(216, 180, 254, 0.45);
+            border-radius: 18px;
+            padding: 30px 24px;
+            box-shadow: 0 0 45px rgba(139, 92, 246, 0.22);
+            backdrop-filter: blur(12px);
+        }
+
+        .king-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .king-crown {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #e9d5ff;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .king-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .king-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 620px;
+            margin: 8px auto 0;
+        }
+
+
+
+              .nom-tabs-wrapper {
+            position: sticky;
+            top: 12px;
+            z-index: 20;
+            margin: 0 auto 26px;
+            background: rgba(11, 6, 22, 0.86);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 10px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .nom-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nom-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nom-tab {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nom-tab:hover {
+            color: #fff;
+            background: rgba(168, 85, 247, 0.16);
+        }
+
+        .nom-tab.active {
+            background: var(--accent);
+            color: #090312;
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        .nom-tab.voted-dot::after {
+            content: " •";
+            font-weight: 900;
+        }
+
+        .nomination-stage {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 28px 24px;
+            backdrop-filter: blur(10px);
+            min-height: 360px;
+        }
+
+        .stage-header {
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.18);
+            padding-bottom: 16px;
+        }
+
+        .stage-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #fff;
+        }
+
+        .stage-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 6px;
+        }
+
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+            gap: 18px;
+        }
+
+        .candidate-card {
+            background: rgba(13, 7, 26, 0.88);
+            border: 1px solid rgba(168, 85, 247, 0.22);
+            border-radius: 12px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.22);
+        }
+
+        .candidate-card.selected {
+            border-color: #e9d5ff;
+            background: linear-gradient(180deg, rgba(168, 85, 247, 0.28) 0%, rgba(15, 8, 30, 0.96) 100%);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        .candidate-card.selected::after {
+            content: "ТВОЙ ВЫБОР";
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            color: #07030e;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 5px;
+        }
+
+        .avatar-box {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            background: #180d30;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #6b4c9a;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .candidate-name {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .candidate-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .submit-section {
+            margin-top: 45px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 32px 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .submit-section h3 {
+            font-size: 1.35rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .submit-section p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px;
+            margin: 0 auto;
+            gap: 12px;
+        }
+
+        input[type="text"] {
+            background: rgba(7, 4, 15, 0.9);
+            border: 1px solid var(--card-border);
+            color: #fff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+        }
+
+        button.vote-btn {
+            background: linear-gradient(90deg, #9333ea, #c084fc);
+            color: #07030e;
+            border: none;
+            padding: 15px 24px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button.vote-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        button.vote-btn:disabled {
+            background: #2e2244;
+            color: #786896;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        #status-msg {
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .music-player {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            z-index: 50;
+            background: rgba(15, 8, 30, 0.9);
+            border: 1px solid var(--accent);
+            border-radius: 30px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .music-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #07030e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .music-info {
+            font-size: 12px;
+            line-height: 1.2;
+        }
+
+        .music-info strong {
+            display: block;
+            color: #fff;
+        }
+
+        .music-info span {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        #admin-panel {
+            display: none;
+            margin-top: 40px;
+            background: rgba(12, 6, 24, 0.96);
+            border: 1px solid var(--accent);
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 0 35px rgba(168, 85, 247, 0.25);
+        }
+
+        .admin-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .admin-top h2 {
+            color: var(--accent-bright);
+            font-size: 1.25rem;
+            text-transform: uppercase;
+        }
+
+        .refresh-btn {
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid var(--accent);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .admin-nom {
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .admin-nom-title {
+            font-size: 1.05rem;
+            color: #e9d5ff;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .admin-row {
+            margin-bottom: 8px;
+        }
+
+        .admin-row-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #9333ea, #d8b4fe);
+            border-radius: 4px;
+        }
+
+        .voters-log {
+            margin-top: 24px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 10px;
+            padding: 14px;
+            max-height: 260px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+        }
+
+        .voter-entry {
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+        }
+
+        .voter-entry b {
+            color: #fff;
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="ambient-bg"></div>
+<canvas id="bg-canvas"></canvas>
+<div class="forest-horizon"></div>
+
+<header>
+    <div class="faction-tag">Фракционная премия URU AWARDS 2026</div>
+    <h1 id="main-title">URU: <span>BLAZE '26</span></h1>
+    <p class="subtitle">Главная церемония года. Отдай голос за лучших бойцов и отряды союза.</p>
+</header>
+
+<div class="container">
+    <section class="king-showcase">
+        <div class="king-header">
+            <span class="king-crown">Главная награда вечера</span>
+            <h2>URU KING</h2>
+            <p>Человек, который определил лицо всего союза в этом году. Лидер, за которым идут без лишних слов.</p>
+        </div>
+        <div class="candidates-grid" id="king-grid"></div>
+    </section>
+
+    <div class="nom-tabs-wrapper">
+        <div class="nom-tabs" id="nom-tabs"></div>
+    </div>
+
+    <section class="nomination-stage" id="nomination-stage"></section>
+
+    <section class="submit-section">
+        <h3>Отправка бюллетеня</h3>
+        <p>Впиши свой личный позывной без тега. Голос принимается один раз.</p>
+        <div class="input-group">
+            <input type="text" id="callsign-input" placeholder="Твой позывной..." autocomplete="off">
+            <button class="vote-btn" id="submit-btn">Зафиксировать голос</button>
+        </div>
+        <div id="status-msg"></div>
+    </section>
+
+    <section id="admin-panel">
+        <div class="admin-top">
+            <h2>Система подсчёта голосов</h2>
+            <button class="refresh-btn" id="refresh-admin-btn">Обновить цифры</button>
+        </div>
+        <div id="admin-results">Загрузка данных...</div>
+    </section>
+</div>
+
+<div class="music-player" id="music-toggle" title="Включить или выключить музыку">
+    <div class="music-icon" id="music-icon">▶</div>
+    <div class="music-info">
+        <strong>Clams Casino</strong>
+        <span>I'm God (Фон)</span>
+    </div>
+</div>
+
+<audio id="bg-audio" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from "https://gstatic.com";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyCayjg1rcgtC3jfInQPNTfyClMyIPmEgew",
+        authDomain: "https://firebaseapp.com",
+        projectId: "uru-awards-2026",
+        storageBucket: "uru-awards-2026.firebasestorage.app",
+        messagingSenderId: "916551733087",
+        appId: "1:916551733087:web:6ab37b7db5b7cbf3cc70ea"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // ==========================================
+    // НАСТРОЙКА НОМИНАЦИЙ И КАНДИДАТОВ
+    // ==========================================
+    const KING_NOMINATION = {
+        id: "uru_king",
+        title: "URU KING",
+        candidates: [
+            { id: "king_1", name: "Кандидат 1", desc: "Главный претендент на корону союза", img: "" },
+            { id: "king_2", name: "Кандидат 2", desc: "Несгибаемый авторитет фракции", img: "" },
+            { id: "king_3", name: "Кандидат 3", desc: "Символ эпохи URU 2026", img: "" }
+        ]
+    };
+
+    const NOMINATIONS = [
+        {
+            id: "active_employee",
+            title: "Active Employee of the Year",
+            desc: "Тот, кто тащил на себе повседневную рутину, закрывал задачи в любое время суток и держал планку актива.",
+            candidates: [
+                { id: "act_1", name: "Номинант 1", desc: "Максимальный онлайн и вклад в дела", img: "" },
+                { id: "act_2", name: "Номинант 2", desc: "Всегда в строю и готов к работе", img: "" },
+                { id: "act_3", name: "Номинант 3", desc: "Образцовая дисциплина весь год", img: "" }
+            ]
+        },
+        {
+            id: "pvp_master",
+            title: "PvP Master of the Year",
+            desc: "Боец с самой холодной головой и точной стрельбой. Человек, которого противники стараются обходить стороной.",
+            candidates: [
+                { id: "pvp_1", name: "Номинант 1", desc: "Мастер дуэлей и командных стычек", img: "" },
+                { id: "pvp_2", name: "Номинант 2", desc: "Лучший стрелок передовой линии", img: "" },
+                { id: "pvp_3", name: "Номинант 3", desc: "Гроза вражеских отрядов", img: "" }
+            ]
+        },
+        {
+            id: "creative_employee",
+            title: "Creative Employee of the Year",
+            desc: "Генератор свежих идей, ивентов, оформления и нестандартных ходов, которые делали жизнь фракции ярче.",
+            candidates: [
+                { id: "cr_1", name: "Номинант 1", desc: "Автор лучших событий и концептов", img: "" },
+                { id: "cr_2", name: "Номинант 2", desc: "Главный по визуалу и атмосфере", img: "" }
+            ]
+        },
+        {
+            id: "squad_of_year",
+            title: "Squad of the Year",
+            desc: "Подразделение с самой крепкой спайкой, сыгранностью и результатами. Здесь выбираем лучший отряд союза.",
+            candidates: [
+                { id: "sq_1", name: "Отряд 1", desc: "Слаженная работа на любых операциях", img: "" },
+                { id: "sq_2", name: "Отряд 2", desc: "Элита и ударная сила фракции", img: "" },
+                { id: "sq_3", name: "Отряд 3", desc: "Непробиваемая оборона и порядок", img: "" }
+            ]
+        },
+        {
+            id: "voice_of_union",
+            title: "Voice of the Union",
+            desc: "Голос, который узнаешь с первой секунды в войсе. Тот, кто задает настроение в каналах и умеет повести за собой.",
+            candidates: [
+                { id: "vc_1", name: "Номинант 1", desc: "Главный координатор и душа компании", img: "" },
+                { id: "vc_2", name: "Номинант 2", desc: "Самый харизматичный спикер союза", img: "" }
+            ]
+        },
+        {
+            id: "meme_lord",
+            title: "Meme Lord",
+            desc: "Поставщик легендарных шуток, локальных мемов и скриншотов, которые разлетаются по всем чатам за секунды.",
+            candidates: [
+                { id: "mm_1", name: "Номинант 1", desc: "Ни дня без нового шедевра в чате", img: "" },
+                { id: "mm_2", name: "Номинант 2", desc: "Король постиронии и смешных моментов", img: "" }
+            ]
+        }
+    ];
+
+    // Пароль для открытия результатов (5 кликов по заголовку URU: BLAZE '26)
+    const ADMIN_PASS = "2026";
+    // ==========================================
+
+
+
+
+    const userChoices = {};
+    let currentTabIndex = 0;
+
+    const kingGrid = document.getElementById("king-grid");
+    KING_NOMINATION.candidates.forEach(cand => {
+        kingGrid.appendChild(createCandidateCard(KING_NOMINATION.id, cand, kingGrid));
+    });
+
+    const tabsContainer = document.getElementById("nom-tabs");
+    const stageContainer = document.getElementById("nomination-stage");
+
+    function renderTabs() {
+        tabsContainer.textContent = "";
+        NOMINATIONS.forEach((nom, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "nom-tab" + (idx === currentTabIndex ? " active" : "");
+            if (userChoices[nom.id]) btn.classList.add("voted-dot");
+            btn.textContent = nom.title;
+            btn.addEventListener("click", () => {
+                currentTabIndex = idx;
+                renderTabs();
+                renderStage();
+            });
+            tabsContainer.appendChild(btn);
+        });
+    }
+
+    function renderStage() {
+        const nom = NOMINATIONS[currentTabIndex];
+        stageContainer.textContent = "";
+
+        const header = document.createElement("div");
+        header.className = "stage-header";
+
+        const title = document.createElement("div");
+        title.className = "stage-title";
+        title.textContent = nom.title;
+
+        const desc = document.createElement("div");
+        desc.className = "stage-desc";
+        desc.textContent = nom.desc;
+
+        header.append(title, desc);
+
+        const grid = document.createElement("div");
+        grid.className = "candidates-grid";
+
+        nom.candidates.forEach(cand => {
+            grid.appendChild(createCandidateCard(nom.id, cand, grid, () => renderTabs()));
+        });
+
+        stageContainer.append(header, grid);
+    }
+
+    function createCandidateCard(nomId, cand, parentGrid, onSelectCallback) {
+        const card = document.createElement("div");
+        card.className = "candidate-card" + (userChoices[nomId] === cand.id ? " selected" : "");
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar-box";
+        if (cand.img) {
+            const img = document.createElement("img");
+            img.src = cand.img;
+            img.alt = cand.name;
+            avatar.appendChild(img);
+        } else {
+            avatar.textContent = cand.name.slice(0, 2).toUpperCase();
+        }
+
+        const name = document.createElement("div");
+        name.className = "candidate-name";
+        name.textContent = cand.name;
+
+        const desc = document.createElement("div");
+        desc.className = "candidate-desc";
+        desc.textContent = cand.desc;
+
+        card.append(avatar, name, desc);
+
+        card.addEventListener("click", () => {
+            parentGrid.querySelectorAll(".candidate-card").forEach(c => c.classList.remove("selected"));
+            card.classList.add("selected");
+            userChoices[nomId] = cand.id;
+            if (onSelectCallback) onSelectCallback();
+        });
+
+        return card;
+    }
+
+    renderTabs();
+    renderStage();
+
+    const audio = document.getElementById("bg-audio");
+    const musicToggle = document.getElementById("music-toggle");
+    const musicIcon = document.getElementById("music-icon");
+    audio.volume = 0.35;
+    let isPlaying = false;
+
+    function toggleMusic(forcePlay = false) {
+        if (forcePlay && isPlaying) return;
+        if (!isPlaying || forcePlay) {
+            audio.play().then(() => {
+                isPlaying = true;
+                musicIcon.textContent = "||";
+            }).catch(() => {});
+        } else {
+            audio.pause();
+            isPlaying = false;
+            musicIcon.textContent = ">";
+        }
+    }
+
+    musicToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMusic(false);
+    });
+
+    document.body.addEventListener("click", () => {
+        if (!isPlaying) toggleMusic(true);
+    }, { once: true });
+
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let width, height;
+
+    function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const stars = Array.from({ length: 90 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height * 0.78,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005
+    }));
+
+    const fireflies = Array.from({ length: 30 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: Math.random() * 2.3 + 1.2,
+        phase: Math.random() * Math.PI * 2
+    }));
+
+    const crystals = Array.from({ length: 14 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 12 + 7,
+        vy: -(Math.random() * 0.25 + 0.08),
+        angle: Math.random() * Math.PI * 2,
+        vAngle: (Math.random() - 0.5) * 0.01
+    }));
+
+    const comets = [];
+    setInterval(() => {
+        if (Math.random() < 0.7) {
+            comets.push({
+                x: Math.random() * width * 1.2,
+                y: -20,
+                vx: -(Math.random() * 4 + 4),
+                vy: Math.random() * 3 + 2.5,
+                life: 1
+            });
+        }
+    }, 3800);
+
+    function drawCrystal(c) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.angle);
+        ctx.beginPath();
+        ctx.moveTo(0, -c.size);
+        ctx.lineTo(c.size * 0.55, 0);
+        ctx.lineTo(0, c.size);
+        ctx.lineTo(-c.size * 0.55, 0);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(-c.size, -c.size, c.size, c.size);
+        grad.addColorStop(0, "rgba(216, 180, 254, 0.32)");
+        grad.addColorStop(1, "rgba(126, 34, 206, 0.08)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(233, 213, 255, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function animateBg() {
+        ctx.clearRect(0, 0, width, height);
+
+        stars.forEach(s => {
+            s.alpha += s.speed;
+            const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(243, 232, 255, " + opacity + ")";
+            ctx.fill();
+        });
+
+        for (let i = comets.length - 1; i >= 0; i--) {
+            const cm = comets[i];
+            cm.x += cm.vx;
+            cm.y += cm.vy;
+            cm.life -= 0.012;
+            if (cm.life <= 0 || cm.x < -150 || cm.y > height) {
+                comets.splice(i, 1);
+                continue;
+            }
+            const grad = ctx.createLinearGradient(cm.x, cm.y, cm.x - cm.vx * 12, cm.y - cm.vy * 12);
+            grad.addColorStop(0, "rgba(233, 213, 255, " + cm.life + ")");
+            grad.addColorStop(1, "rgba(168, 85, 247, 0)");
+            ctx.beginPath();
+            ctx.moveTo(cm.x, cm.y);
+            ctx.lineTo(cm.x - cm.vx * 12, cm.y - cm.vy * 12);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        }
+
+        crystals.forEach(c => {
+            c.y += c.vy;
+            c.angle += c.vAngle;
+            if (c.y < -30) {
+                c.y = height + 30;
+                c.x = Math.random() * width;
+            }
+            drawCrystal(c);
+        });
+
+        fireflies.forEach(f => {
+            f.x += f.vx;
+            f.y += f.vy;
+            f.phase += 0.04;
+            if (f.x < 0 || f.x > width) f.vx *= -1;
+            if (f.y < 0 || f.y > height) f.vy *= -1;
+
+            const glow = 0.35 + Math.abs(Math.sin(f.phase)) * 0.65;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(217, 70, 239, " + glow + ")";
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = "#e879f9";
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        });
+
+        requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+
+
+      const submitBtn = document.getElementById("submit-btn");
+    const statusMsg = document.getElementById("status-msg");
+    const callsignInput = document.getElementById("callsign-input");
+
+    if (localStorage.getItem("uru_blaze_voted_2026")) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Бюллетень принят";
+        statusMsg.style.color = "#a799c4";
+        statusMsg.textContent = "С этого устройства голос уже был отправлен.";
+    }
+
+    submitBtn.addEventListener("click", async () => {
+        const rawCallsign = callsignInput.value.trim();
+        if (!rawCallsign) {
+            statusMsg.style.color = "#f87171";
+            statusMsg.textContent = "Введи свой личный позывной!";
+            return;
+        }
+
+        if (rawCallsign.includes("#") || rawCallsign.includes("@")) {
+            statusMsg.style.color = "#f87171";
+            statusMsg.textContent = "Вводи только позывной, без Discord-тега!";
+            return;
+        }
+
+        if (Object.keys(userChoices).length === 0) {
+            statusMsg.style.color = "#f87171";
+            statusMsg.textContent = "Выбери хотя бы одного кандидата перед отправкой.";
+            return;
+        }
+
+        const cleanId = rawCallsign.toLowerCase().replace(/[^a-zа-яё0-9_-]/gi, "_");
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Проверка базы...";
+        statusMsg.textContent = "";
+
+        try {
+            const voteRef = doc(db, "votes", cleanId);
+            const existingVote = await getDoc(voteRef);
+
+            if (existingVote.exists()) {
+                statusMsg.style.color = "#f87171";
+                statusMsg.textContent = "Позывной " + rawCallsign + " уже числится в списке проголосовавших!";
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Зафиксировать голос";
+                return;
+            }
+
+            await setDoc(voteRef, {
+                callsign: rawCallsign,
+                choices: userChoices,
+                timestamp: serverTimestamp()
+            });
+
+            localStorage.setItem("uru_blaze_voted_2026", "true");
+            submitBtn.textContent = "Бюллетень принят";
+            statusMsg.style.color = "#4ade80";
+            statusMsg.textContent = "Принято, " + rawCallsign + "! Твои голоса записаны.";
+        } catch (error) {
+            console.error(error);
+            statusMsg.style.color = "#f87171";
+            statusMsg.textContent = "Ошибка соединения с базой данных.";
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Зафиксировать голос";
+        }
+    });
+
+    async function loadAdminStats() {
+        const adminResults = document.getElementById("admin-results");
+        adminResults.textContent = "Сбор данных из базы...";
+
+        const snapshot = await getDocs(collection(db, "votes"));
+        const counts = {};
+        const votersList = [];
+        let totalVoters = 0;
+
+        const nameMap = {};
+        const allNoms = [KING_NOMINATION, ...NOMINATIONS];
+        allNoms.forEach(n => n.candidates.forEach(c => nameMap[c.id] = c.name));
+
+        snapshot.forEach(docSnap => {
+            totalVoters++;
+            const data = docSnap.data();
+            const chosenNames = [];
+
+            if (data.choices) {
+                for (const [nomId, candId] of Object.entries(data.choices)) {
+                    if (!counts[nomId]) counts[nomId] = {};
+                    counts[nomId][candId] = (counts[nomId][candId] || 0) + 1;
+                    chosenNames.push(nameMap[candId] || candId);
+                }
+            }
+            votersList.push({
+                callsign: data.callsign || docSnap.id,
+                picks: chosenNames.join(", ")
+            });
+        });
+
+        adminResults.textContent = "";
+
+        const totalP = document.createElement("p");
+        totalP.style.cssText = "margin-bottom: 18px; color: #fff; font-size: 1rem;";
+        totalP.textContent = "Всего проголосовало участников: " + totalVoters;
+        adminResults.appendChild(totalP);
+
+        allNoms.forEach(nom => {
+            let nomTotal = 0;
+            nom.candidates.forEach(c => {
+                nomTotal += (counts[nom.id] && counts[nom.id][c.id]) || 0;
+            });
+
+            const nomBox = document.createElement("div");
+            nomBox.className = "admin-nom";
+
+            const nomTitle = document.createElement("div");
+            nomTitle.className = "admin-nom-title";
+            nomTitle.textContent = nom.title;
+            nomBox.appendChild(nomTitle);
+
+            nom.candidates.forEach(cand => {
+                const score = (counts[nom.id] && counts[nom.id][cand.id]) || 0;
+                const pct = nomTotal > 0 ? Math.round((score / nomTotal) * 100) : 0;
+
+                const row = document.createElement("div");
+                row.className = "admin-row";
+
+                const rowText = document.createElement("div");
+                rowText.className = "admin-row-text";
+
+                const spanName = document.createElement("span");
+                spanName.textContent = cand.name;
+
+                const spanScore = document.createElement("span");
+                spanScore.textContent = score + " гол. (" + pct + "%)";
+
+                rowText.append(spanName, spanScore);
+
+                const track = document.createElement("div");
+                track.className = "progress-track";
+
+                const fill = document.createElement("div");
+                fill.className = "progress-fill";
+                fill.style.width = pct + "%";
+
+                track.appendChild(fill);
+                row.append(rowText, track);
+                nomBox.appendChild(row);
+            });
+
+            adminResults.appendChild(nomBox);
+        });
+
+        const logBox = document.createElement("div");
+        logBox.className = "voters-log";
+
+        const logTitle = document.createElement("div");
+        logTitle.style.cssText = "color:#e9d5ff; font-weight:700; margin-bottom:8px;";
+        logTitle.textContent = "Журнал позывных (проверка на фейки):";
+        logBox.appendChild(logTitle);
+
+        if (votersList.length === 0) {
+            const emptyDiv = document.createElement("div");
+            emptyDiv.className = "voter-entry";
+            emptyDiv.textContent = "Пока никто не проголосовал.";
+            logBox.appendChild(emptyDiv);
+        } else {
+            votersList.forEach(v => {
+                const entry = document.createElement("div");
+                entry.className = "voter-entry";
+                entry.textContent = v.callsign + ": " + v.picks;
+                logBox.appendChild(entry);
+            });
+        }
+
+        adminResults.appendChild(logBox);
+    }
+
+    let titleClicks = 0;
+    document.getElementById("main-title").addEventListener("click", async () => {
+        titleClicks++;
+        if (titleClicks >= 5) {
+            titleClicks = 0;
+            const pass = prompt("Введите пароль командования для просмотра голосов:");
+            if (pass === ADMIN_PASS) {
+                const adminPanel = document.getElementById("admin-panel");
+                adminPanel.style.display = "block";
+                await loadAdminStats();
+                adminPanel.scrollIntoView({ behavior: "smooth" });
+            } else if (pass !== null) {
+                alert("Неверный пароль.");
+            }
+        }
+    });
+
+    document.getElementById("refresh-admin-btn").addEventListener("click", loadAdminStats);
+</script>
+</body>
+</html>
+
+  
+  
