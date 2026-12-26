@@ -5,536 +5,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>URU: BLAZE '26 — Фракционная премия</title>
     <style>
-        :root {
-            --bg-deep: #07040d;
-            --card-bg: rgba(18, 10, 34, 0.78);
-            --card-border: rgba(168, 85, 247, 0.28);
-            --accent: #a855f7;
-            --accent-bright: #e9d5ff;
-            --accent-glow: rgba(168, 85, 247, 0.45);
-            --text-main: #f5f3ff;
-            --text-muted: #a799c4;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-deep);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-            padding-bottom: 110px;
-        }
-
-        .ambient-bg {
-            position: fixed;
-            inset: 0;
-            z-index: -3;
-            background: linear-gradient(125deg, #06030c, #180a33, #0c051a, #240d42, #07040d);
-            background-size: 400% 400%;
-            animation: gradientFlow 16s ease infinite;
-        }
-
-        @keyframes gradientFlow {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        #bg-canvas {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            pointer-events: none;
-        }
-
-        .forest-horizon {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 190px;
-            z-index: -1;
-            pointer-events: none;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath fill='%23040108' d='M0,220 L0,170 L25,130 L45,175 L70,115 L95,175 L125,95 L155,175 L180,140 L205,180 L240,105 L270,180 L300,135 L330,185 L370,90 L405,185 L435,145 L465,185 L505,110 L540,185 L575,130 L610,180 L650,85 L690,180 L725,140 L760,185 L805,100 L845,185 L880,135 L915,185 L960,95 L1000,185 L1035,145 L1070,185 L1115,105 L1155,185 L1190,130 L1225,180 L1270,90 L1310,180 L1345,140 L1385,185 L1415,120 L1440,175 L1440,220 Z'/%3E%3C/svg%3E") repeat-x bottom;
-            background-size: 1440px 190px;
-            opacity: 0.94;
-        }
-
-        header {
-            text-align: center;
-            padding: 55px 20px 30px;
-        }
-
-        .faction-tag {
-            display: inline-block;
-            padding: 5px 14px;
-            background: rgba(168, 85, 247, 0.14);
-            border: 1px solid var(--accent);
-            border-radius: 20px;
-            color: var(--accent-bright);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
-        }
-
-        h1 {
-            font-size: clamp(2.4rem, 7vw, 4.5rem);
-            font-weight: 900;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            user-select: none;
-            text-shadow: 0 0 30px var(--accent-glow);
-        }
-
-        h1 span {
-            background: linear-gradient(90deg, #c084fc, #f472b6, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            color: var(--text-muted);
-            max-width: 560px;
-            margin: 12px auto 0;
-            font-size: 0.98rem;
-        }
-
-        .container {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .king-showcase {
-            margin: 20px auto 45px;
-            background: linear-gradient(145deg, rgba(35, 16, 68, 0.85), rgba(14, 7, 28, 0.92));
-            border: 1px solid rgba(216, 180, 254, 0.45);
-            border-radius: 18px;
-            padding: 30px 24px;
-            box-shadow: 0 0 45px rgba(139, 92, 246, 0.22);
-            backdrop-filter: blur(12px);
-        }
-
-        .king-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .king-crown {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            color: #e9d5ff;
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        .king-header h2 {
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #fff;
-            text-shadow: 0 0 20px var(--accent-glow);
-        }
-
-        .king-header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            max-width: 620px;
-            margin: 8px auto 0;
-        }
-
-
-
-              .nom-tabs-wrapper {
-            position: sticky;
-            top: 12px;
-            z-index: 20;
-            margin: 0 auto 26px;
-            background: rgba(11, 6, 22, 0.86);
-            border: 1px solid var(--card-border);
-            border-radius: 14px;
-            padding: 10px;
-            backdrop-filter: blur(14px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .nom-tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .nom-tabs::-webkit-scrollbar {
-            display: none;
-        }
-
-        .nom-tab {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            padding: 10px 16px;
-            border-radius: 9px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .nom-tab:hover {
-            color: #fff;
-            background: rgba(168, 85, 247, 0.16);
-        }
-
-        .nom-tab.active {
-            background: var(--accent);
-            color: #090312;
-            box-shadow: 0 0 16px var(--accent-glow);
-        }
-
-        .nom-tab.voted-dot::after {
-            content: " •";
-            font-weight: 900;
-        }
-
-        .nomination-stage {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 28px 24px;
-            backdrop-filter: blur(10px);
-            min-height: 360px;
-        }
-
-        .stage-header {
-            margin-bottom: 24px;
-            border-bottom: 1px solid rgba(168, 85, 247, 0.18);
-            padding-bottom: 16px;
-        }
-
-        .stage-title {
-            font-size: 1.6rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #fff;
-        }
-
-        .stage-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 6px;
-        }
-
-        .candidates-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-            gap: 18px;
-        }
-
-        .candidate-card {
-            background: rgba(13, 7, 26, 0.88);
-            border: 1px solid rgba(168, 85, 247, 0.22);
-            border-radius: 12px;
-            padding: 14px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            position: relative;
-        }
-
-        .candidate-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.22);
-        }
-
-        .candidate-card.selected {
-            border-color: #e9d5ff;
-            background: linear-gradient(180deg, rgba(168, 85, 247, 0.28) 0%, rgba(15, 8, 30, 0.96) 100%);
-            box-shadow: 0 0 25px var(--accent-glow);
-        }
-
-        .candidate-card.selected::after {
-            content: "ТВОЙ ВЫБОР";
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: var(--accent);
-            color: #07030e;
-            font-size: 10px;
-            font-weight: 900;
-            padding: 3px 8px;
-            border-radius: 5px;
-        }
-
-        .avatar-box {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            background: #180d30;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #6b4c9a;
-            overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .avatar-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .candidate-name {
-            font-size: 1.12rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 4px;
-        }
-
-        .candidate-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .submit-section {
-            margin-top: 45px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 32px 20px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .submit-section h3 {
-            font-size: 1.35rem;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .submit-section p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            margin-bottom: 20px;
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            max-width: 400px;
-            margin: 0 auto;
-            gap: 12px;
-        }
-
-        input[type="text"] {
-            background: rgba(7, 4, 15, 0.9);
-            border: 1px solid var(--card-border);
-            color: #fff;
-            padding: 14px 16px;
-            border-radius: 10px;
-            font-size: 1rem;
-            text-align: center;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        input[type="text"]:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
-        }
-
-        button.vote-btn {
-            background: linear-gradient(90deg, #9333ea, #c084fc);
-            color: #07030e;
-            border: none;
-            padding: 15px 24px;
-            border-radius: 10px;
-            font-size: 1rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        button.vote-btn:hover {
-            filter: brightness(1.1);
-            box-shadow: 0 0 25px var(--accent-glow);
-        }
-
-        button.vote-btn:disabled {
-            background: #2e2244;
-            color: #786896;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        #status-msg {
-            margin-top: 14px;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .music-player {
-            position: fixed;
-            bottom: 18px;
-            right: 18px;
-            z-index: 50;
-            background: rgba(15, 8, 30, 0.9);
-            border: 1px solid var(--accent);
-            border-radius: 30px;
-            padding: 8px 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .music-icon {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: var(--accent);
-            color: #07030e;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 900;
-        }
-
-        .music-info {
-            font-size: 12px;
-            line-height: 1.2;
-        }
-
-        .music-info strong {
-            display: block;
-            color: #fff;
-        }
-
-        .music-info span {
-            color: var(--text-muted);
-            font-size: 11px;
-        }
-
-        #admin-panel {
-            display: none;
-            margin-top: 40px;
-            background: rgba(12, 6, 24, 0.96);
-            border: 1px solid var(--accent);
-            border-radius: 16px;
-            padding: 26px;
-            box-shadow: 0 0 35px rgba(168, 85, 247, 0.25);
-        }
-
-        .admin-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .admin-top h2 {
-            color: var(--accent-bright);
-            font-size: 1.25rem;
-            text-transform: uppercase;
-        }
-
-        .refresh-btn {
-            background: rgba(168, 85, 247, 0.2);
-            border: 1px solid var(--accent);
-            color: #fff;
-            padding: 6px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        .admin-nom {
-            margin-bottom: 22px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
-        }
-
-        .admin-nom-title {
-            font-size: 1.05rem;
-            color: #e9d5ff;
-            margin-bottom: 10px;
-            font-weight: 800;
-        }
-
-        .admin-row {
-            margin-bottom: 8px;
-        }
-
-        .admin-row-text {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.92rem;
-            margin-bottom: 4px;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 7px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #9333ea, #d8b4fe);
-            border-radius: 4px;
-        }
-
-        .voters-log {
-            margin-top: 24px;
-            background: rgba(0, 0, 0, 0.35);
-            border-radius: 10px;
-            padding: 14px;
-            max-height: 260px;
-            overflow-y: auto;
-            font-size: 0.85rem;
-        }
-
-        .voter-entry {
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            color: var(--text-muted);
-        }
-
-        .voter-entry b {
-            color: #fff;
-        }
-    </style>
+:root{--bg:#080510;--panel:rgba(20,12,35,.88);--line:rgba(190,145,255,.24);--purple:#a66bff;--lav:#e5d2ff;--muted:#b7a8cb;--white:#fbf8ff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,"Segoe UI",system-ui,sans-serif}html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;padding-bottom:110px;color:var(--white);background:radial-gradient(ellipse at 50% -15%,#39205d 0%,#170d29 35%,#090611 72%,#06040b 100%);position:relative}
+body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(155,91,255,.12),transparent 28%),radial-gradient(circle at 85% 48%,rgba(105,56,173,.12),transparent 30%)}
+#bg-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}.ambient-bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 0%,rgba(110,57,175,.2),transparent 60%)}
+.forest-horizon{position:fixed;bottom:0;left:0;width:100%;height:150px;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#050309,transparent)}
+header{position:relative;text-align:center;padding:82px 22px 36px;max-width:1100px;margin:auto}
+header:before{content:"";position:absolute;top:34px;left:50%;transform:translateX(-50%);width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--purple),transparent);box-shadow:0 0 18px var(--purple)}
+.faction-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(202,166,255,.36);border-radius:4px;background:rgba(125,73,190,.12);color:#e7d5ff;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.faction-tag:before,.faction-tag:after{content:"✦";color:#c99cff;font-size:10px}
+h1{margin-top:22px;font-size:clamp(3rem,8vw,6.4rem);font-weight:950;line-height:.96;letter-spacing:-.055em;text-transform:uppercase;text-shadow:0 8px 50px rgba(0,0,0,.65),0 0 36px rgba(165,103,255,.25);cursor:pointer;user-select:none}
+h1 span{background:linear-gradient(110deg,#f4eaff 5%,#c99aff 38%,#8f54df 72%,#f0ddff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{max-width:620px;margin:20px auto 0;color:#c0b2d1;font-size:clamp(.9rem,2vw,1.04rem);line-height:1.75}
+.container{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.countdown{position:relative;max-width:850px;margin:6px auto 42px;padding:25px 28px 28px;text-align:center;border:1px solid rgba(203,166,255,.3);border-radius:10px;background:linear-gradient(125deg,rgba(47,27,72,.9),rgba(14,9,24,.94) 60%,rgba(37,19,58,.9));box-shadow:0 20px 70px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.06),0 0 45px rgba(145,86,221,.12);backdrop-filter:blur(18px);overflow:hidden}
+.countdown-label{font-size:10px;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;color:#c9a8f6}
+.countdown-title{margin:9px 0 20px;font-size:clamp(1.1rem,3vw,1.65rem);font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.timer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:560px;margin:auto}
+.timer-unit{padding:13px 8px 11px;border:1px solid rgba(196,158,246,.2);border-radius:7px;background:rgba(7,4,14,.52)}
+.timer-value{display:block;font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,5vw,2.7rem);font-weight:850;line-height:1.1;color:#f5eaff;text-shadow:0 0 22px rgba(180,127,255,.3)}
+.timer-caption{display:block;margin-top:7px;color:#a997c0;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.king-showcase,.nomination-stage,.submit-section,#admin-panel{position:relative;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(31,18,49,.9),rgba(11,7,19,.94));box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(16px)}
+.king-showcase{margin:0 auto 36px;padding:34px 30px 32px}.king-header{text-align:center;margin-bottom:27px}
+.king-crown{display:block;margin-bottom:9px;color:#c6a1f5;font-size:10px;font-weight:850;letter-spacing:3.5px;text-transform:uppercase}
+.king-header h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 0 28px rgba(168,107,255,.3)}
+.king-header p{max-width:630px;margin:10px auto 0;color:var(--muted);font-size:.93rem;line-height:1.65}
+.nom-tabs-wrapper{position:sticky;top:12px;z-index:20;margin:0 auto 22px;padding:8px;border:1px solid rgba(190,145,255,.23);border-radius:9px;background:rgba(12,8,20,.9);box-shadow:0 14px 35px rgba(0,0,0,.4);backdrop-filter:blur(18px)}
+.nom-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.nom-tabs::-webkit-scrollbar{display:none}
+.nom-tab{flex:0 0 auto;padding:11px 15px;border:1px solid transparent;border-radius:6px;background:rgba(255,255,255,.035);color:#b7a8ca;font-size:.78rem;font-weight:800;letter-spacing:.035em;white-space:nowrap;cursor:pointer;transition:.2s}
+.nom-tab:hover{border-color:rgba(195,151,255,.35);background:rgba(155,97,231,.13);color:#fff}
+.nom-tab.active{border-color:rgba(219,190,255,.5);background:linear-gradient(120deg,#9b61e7,#c49aff);color:#10091b;box-shadow:0 0 24px rgba(164,105,245,.28)}
+.nom-tab.voted-dot:after{content:" •";font-weight:900}
+.nomination-stage{min-height:360px;padding:30px}.stage-header{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid rgba(190,145,255,.18)}
+.stage-title{font-size:clamp(1.35rem,3vw,1.8rem);font-weight:900;letter-spacing:.025em;text-transform:uppercase;color:#fff}
+.stage-desc{max-width:780px;margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.7}
+.candidates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.candidate-card{position:relative;overflow:hidden;padding:13px;border:1px solid rgba(190,145,255,.17);border-radius:9px;background:linear-gradient(155deg,rgba(37,23,56,.9),rgba(12,8,20,.97));cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+.candidate-card:hover{transform:translateY(-4px);border-color:rgba(195,151,255,.6);box-shadow:0 14px 32px rgba(0,0,0,.32),0 0 25px rgba(148,88,220,.12)}
+.candidate-card.selected{border-color:#d2b2ff;background:linear-gradient(155deg,rgba(91,52,137,.5),rgba(15,9,25,.97));box-shadow:0 0 0 1px rgba(200,163,255,.12),0 0 28px rgba(151,91,235,.2)}
+.candidate-card.selected:after{content:"ВЫБРАН";position:absolute;top:20px;right:20px;padding:5px 8px;border:1px solid rgba(228,207,255,.4);border-radius:3px;background:rgba(111,65,169,.9);color:white;font-size:9px;font-weight:900;letter-spacing:1.2px}
+.avatar-box{position:relative;width:100%;aspect-ratio:4/4.7;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:13px;border:1px solid rgba(221,194,255,.12);border-radius:6px;background:radial-gradient(ellipse at 50% 35%,rgba(130,80,185,.32),rgba(22,13,34,.9) 68%),linear-gradient(145deg,#2a1940,#0d0815);color:#b68ae9;font-size:2.3rem;font-weight:900}
+.avatar-box img{width:100%;height:100%;object-fit:cover;object-position:center 16%}
+.candidate-name{color:#fff;font-size:1.03rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.candidate-desc{margin-top:5px;color:#a99aba;font-size:.81rem;line-height:1.5}
+.submit-section{margin-top:30px;padding:35px 22px;text-align:center}.submit-section h3{font-size:1.35rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.submit-section p{max-width:560px;margin:9px auto 22px;color:var(--muted);font-size:.88rem;line-height:1.6}
+.input-group{display:flex;flex-direction:column;gap:12px;max-width:410px;margin:auto}
+input[type=text]{width:100%;padding:15px 17px;border:1px solid rgba(190,145,255,.27);border-radius:7px;outline:none;background:rgba(5,3,10,.7);color:white;text-align:center;font-size:1rem}
+input[type=text]::placeholder{color:#756686}input[type=text]:focus{border-color:#bd91ff;box-shadow:0 0 0 3px rgba(166,107,255,.12)}
+button.vote-btn{padding:15px 22px;border:1px solid rgba(230,210,255,.4);border-radius:7px;background:linear-gradient(110deg,#8e54d4,#c49aff);color:#10091a;font-size:.87rem;font-weight:950;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
+button.vote-btn:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 9px 28px rgba(156,96,235,.25)}
+button.vote-btn:disabled{background:#33263f;color:#89799c;cursor:not-allowed;transform:none;box-shadow:none}
+#status-msg{margin-top:15px;font-size:.9rem;font-weight:700}
+.music-player{position:fixed;right:20px;bottom:18px;z-index:50;display:flex;align-items:center;gap:11px;padding:10px 16px;border:1px solid rgba(190,145,255,.35);border-radius:8px;background:rgba(15,9,25,.93);box-shadow:0 10px 35px rgba(0,0,0,.42),0 0 22px rgba(146,86,220,.12);backdrop-filter:blur(16px);cursor:pointer;user-select:none}
+.music-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#9a61e5,#d2b2ff);color:#10091a;font-size:11px;font-weight:950}
+.music-info{font-size:11px;line-height:1.35}.music-info strong{display:block;color:#fff;font-size:12px}.music-info span{color:#a99aba;font-size:10px}
+#admin-panel{display:none;margin-top:35px;padding:26px}.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.admin-top h2{color:#e5d2ff;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em}.refresh-btn{padding:8px 13px;border:1px solid var(--line);border-radius:6px;background:rgba(166,107,255,.14);color:#fff;cursor:pointer}
+.admin-nom{margin-bottom:22px;padding-bottom:15px;border-bottom:1px solid rgba(190,145,255,.15)}.admin-nom-title{margin-bottom:10px;color:#e5d2ff;font-weight:850}
+.admin-row{margin-bottom:9px}.admin-row-text{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px;color:#d8cbe6;font-size:.85rem}
+.progress-track{height:7px;overflow:hidden;border-radius:9px;background:rgba(255,255,255,.08)}.progress-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#8e54d4,#d3b2ff)}
+.voters-log{max-height:260px;overflow:auto;margin-top:22px;padding:14px;border:1px solid rgba(190,145,255,.12);border-radius:7px;background:rgba(0,0,0,.25);font-size:.83rem}
+.voter-entry{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#b7a8cb}.voter-entry b{color:white}
+@media(max-width:700px){header{padding:65px 18px 28px}.container{width:min(100% - 24px,1120px)}.king-showcase{padding:25px 15px}.nomination-stage{padding:22px 15px}.candidates-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.candidate-card{padding:9px}.candidate-name{font-size:.92rem}.candidate-desc{font-size:.75rem}.nom-tabs-wrapper{top:7px}.nom-tab{padding:10px 12px;font-size:.72rem}.countdown{margin:5px 12px 30px;padding:22px 13px}.timer-grid{gap:7px}.timer-unit{padding:12px 4px}.timer-caption{font-size:8px;letter-spacing:1px}.music-player{right:10px;bottom:10px;padding:8px 11px}.music-info span{display:none}}
+@media(max-width:380px){.candidates-grid{grid-template-columns:1fr}.avatar-box{aspect-ratio:4/3}}
+</style>
 </head>
 
 
@@ -550,6 +86,13 @@
     <p class="subtitle">Главная церемония года. Отдай голос за лучших бойцов и отряды союза.</p>
 </header>
 
+<section class="countdown" aria-label="Обратный отсчёт до премии">
+<div class="countdown-label">До начала церемонии</div><div class="countdown-title">Время определить лучших</div>
+<div class="timer-grid">
+<div class="timer-unit"><span class="timer-value" id="timer-days">00</span><span class="timer-caption">Дней</span></div>
+<div class="timer-unit"><span class="timer-value" id="timer-hours">00</span><span class="timer-caption">Часов</span></div>
+<div class="timer-unit"><span class="timer-value" id="timer-minutes">00</span><span class="timer-caption">Минут</span></div>
+<div class="timer-unit"><span class="timer-value" id="timer-seconds">00</span><span class="timer-caption">Секунд</span></div></div></section>
 <div class="container">
     <section class="king-showcase">
         <div class="king-header">
@@ -598,8 +141,8 @@
 </audio>
 
 <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from "https://gstatic.com";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyCayjg1rcgtC3jfInQPNTfyClMyIPmEgew",
@@ -1147,6 +690,10 @@
     });
 
     document.getElementById("refresh-admin-btn").addEventListener("click", loadAdminStats);
+
+    const countdownTarget = new Date("2027-01-01T00:00:00+03:00").getTime();
+    function updateCountdown(){const left=Math.max(0,countdownTarget-Date.now());const vals={"timer-days":Math.floor(left/86400000),"timer-hours":Math.floor(left%86400000/3600000),"timer-minutes":Math.floor(left%3600000/60000),"timer-seconds":Math.floor(left%60000/1000)};Object.entries(vals).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0")});if(left===0){const t=document.querySelector(".countdown-title");if(t)t.textContent="Церемония URU: BLAZE '26 началась"}}
+    updateCountdown();setInterval(updateCountdown,1000);
 </script>
 </body>
 </html>
