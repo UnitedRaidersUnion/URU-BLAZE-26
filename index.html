@@ -1,702 +1,430 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>URU: BLAZE '26 — Фракционная премия</title>
-    <style>
-:root{--bg:#080510;--panel:rgba(20,12,35,.88);--line:rgba(190,145,255,.24);--purple:#a66bff;--lav:#e5d2ff;--muted:#b7a8cb;--white:#fbf8ff}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,"Segoe UI",system-ui,sans-serif}html{scroll-behavior:smooth}
-body{min-height:100vh;overflow-x:hidden;padding-bottom:110px;color:var(--white);background:radial-gradient(ellipse at 50% -15%,#39205d 0%,#170d29 35%,#090611 72%,#06040b 100%);position:relative}
-body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 15% 20%,rgba(155,91,255,.12),transparent 28%),radial-gradient(circle at 85% 48%,rgba(105,56,173,.12),transparent 30%)}
-#bg-canvas{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}.ambient-bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 50% 0%,rgba(110,57,175,.2),transparent 60%)}
-.forest-horizon{position:fixed;bottom:0;left:0;width:100%;height:150px;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#050309,transparent)}
-header{position:relative;text-align:center;padding:82px 22px 36px;max-width:1100px;margin:auto}
-header:before{content:"";position:absolute;top:34px;left:50%;transform:translateX(-50%);width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--purple),transparent);box-shadow:0 0 18px var(--purple)}
-.faction-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(202,166,255,.36);border-radius:4px;background:rgba(125,73,190,.12);color:#e7d5ff;font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
-.faction-tag:before,.faction-tag:after{content:"✦";color:#c99cff;font-size:10px}
-h1{margin-top:22px;font-size:clamp(3rem,8vw,6.4rem);font-weight:950;line-height:.96;letter-spacing:-.055em;text-transform:uppercase;text-shadow:0 8px 50px rgba(0,0,0,.65),0 0 36px rgba(165,103,255,.25);cursor:pointer;user-select:none}
-h1 span{background:linear-gradient(110deg,#f4eaff 5%,#c99aff 38%,#8f54df 72%,#f0ddff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.subtitle{max-width:620px;margin:20px auto 0;color:#c0b2d1;font-size:clamp(.9rem,2vw,1.04rem);line-height:1.75}
-.container{width:min(1120px,calc(100% - 40px));margin:0 auto}
-.countdown{position:relative;max-width:850px;margin:6px auto 42px;padding:25px 28px 28px;text-align:center;border:1px solid rgba(203,166,255,.3);border-radius:10px;background:linear-gradient(125deg,rgba(47,27,72,.9),rgba(14,9,24,.94) 60%,rgba(37,19,58,.9));box-shadow:0 20px 70px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.06),0 0 45px rgba(145,86,221,.12);backdrop-filter:blur(18px);overflow:hidden}
-.countdown-label{font-size:10px;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;color:#c9a8f6}
-.countdown-title{margin:9px 0 20px;font-size:clamp(1.1rem,3vw,1.65rem);font-weight:850;letter-spacing:.06em;text-transform:uppercase}
-.timer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:560px;margin:auto}
-.timer-unit{padding:13px 8px 11px;border:1px solid rgba(196,158,246,.2);border-radius:7px;background:rgba(7,4,14,.52)}
-.timer-value{display:block;font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,5vw,2.7rem);font-weight:850;line-height:1.1;color:#f5eaff;text-shadow:0 0 22px rgba(180,127,255,.3)}
-.timer-caption{display:block;margin-top:7px;color:#a997c0;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.king-showcase,.nomination-stage,.submit-section,#admin-panel{position:relative;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,rgba(31,18,49,.9),rgba(11,7,19,.94));box-shadow:0 22px 65px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(16px)}
-.king-showcase{margin:0 auto 36px;padding:34px 30px 32px}.king-header{text-align:center;margin-bottom:27px}
-.king-crown{display:block;margin-bottom:9px;color:#c6a1f5;font-size:10px;font-weight:850;letter-spacing:3.5px;text-transform:uppercase}
-.king-header h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 0 28px rgba(168,107,255,.3)}
-.king-header p{max-width:630px;margin:10px auto 0;color:var(--muted);font-size:.93rem;line-height:1.65}
-.nom-tabs-wrapper{position:sticky;top:12px;z-index:20;margin:0 auto 22px;padding:8px;border:1px solid rgba(190,145,255,.23);border-radius:9px;background:rgba(12,8,20,.9);box-shadow:0 14px 35px rgba(0,0,0,.4);backdrop-filter:blur(18px)}
-.nom-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.nom-tabs::-webkit-scrollbar{display:none}
-.nom-tab{flex:0 0 auto;padding:11px 15px;border:1px solid transparent;border-radius:6px;background:rgba(255,255,255,.035);color:#b7a8ca;font-size:.78rem;font-weight:800;letter-spacing:.035em;white-space:nowrap;cursor:pointer;transition:.2s}
-.nom-tab:hover{border-color:rgba(195,151,255,.35);background:rgba(155,97,231,.13);color:#fff}
-.nom-tab.active{border-color:rgba(219,190,255,.5);background:linear-gradient(120deg,#9b61e7,#c49aff);color:#10091b;box-shadow:0 0 24px rgba(164,105,245,.28)}
-.nom-tab.voted-dot:after{content:" •";font-weight:900}
-.nomination-stage{min-height:360px;padding:30px}.stage-header{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid rgba(190,145,255,.18)}
-.stage-title{font-size:clamp(1.35rem,3vw,1.8rem);font-weight:900;letter-spacing:.025em;text-transform:uppercase;color:#fff}
-.stage-desc{max-width:780px;margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.7}
-.candidates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.candidate-card{position:relative;overflow:hidden;padding:13px;border:1px solid rgba(190,145,255,.17);border-radius:9px;background:linear-gradient(155deg,rgba(37,23,56,.9),rgba(12,8,20,.97));cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
-.candidate-card:hover{transform:translateY(-4px);border-color:rgba(195,151,255,.6);box-shadow:0 14px 32px rgba(0,0,0,.32),0 0 25px rgba(148,88,220,.12)}
-.candidate-card.selected{border-color:#d2b2ff;background:linear-gradient(155deg,rgba(91,52,137,.5),rgba(15,9,25,.97));box-shadow:0 0 0 1px rgba(200,163,255,.12),0 0 28px rgba(151,91,235,.2)}
-.candidate-card.selected:after{content:"ВЫБРАН";position:absolute;top:20px;right:20px;padding:5px 8px;border:1px solid rgba(228,207,255,.4);border-radius:3px;background:rgba(111,65,169,.9);color:white;font-size:9px;font-weight:900;letter-spacing:1.2px}
-.avatar-box{position:relative;width:100%;aspect-ratio:4/4.7;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:13px;border:1px solid rgba(221,194,255,.12);border-radius:6px;background:radial-gradient(ellipse at 50% 35%,rgba(130,80,185,.32),rgba(22,13,34,.9) 68%),linear-gradient(145deg,#2a1940,#0d0815);color:#b68ae9;font-size:2.3rem;font-weight:900}
-.avatar-box img{width:100%;height:100%;object-fit:cover;object-position:center 16%}
-.candidate-name{color:#fff;font-size:1.03rem;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
-.candidate-desc{margin-top:5px;color:#a99aba;font-size:.81rem;line-height:1.5}
-.submit-section{margin-top:30px;padding:35px 22px;text-align:center}.submit-section h3{font-size:1.35rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
-.submit-section p{max-width:560px;margin:9px auto 22px;color:var(--muted);font-size:.88rem;line-height:1.6}
-.input-group{display:flex;flex-direction:column;gap:12px;max-width:410px;margin:auto}
-input[type=text]{width:100%;padding:15px 17px;border:1px solid rgba(190,145,255,.27);border-radius:7px;outline:none;background:rgba(5,3,10,.7);color:white;text-align:center;font-size:1rem}
-input[type=text]::placeholder{color:#756686}input[type=text]:focus{border-color:#bd91ff;box-shadow:0 0 0 3px rgba(166,107,255,.12)}
-button.vote-btn{padding:15px 22px;border:1px solid rgba(230,210,255,.4);border-radius:7px;background:linear-gradient(110deg,#8e54d4,#c49aff);color:#10091a;font-size:.87rem;font-weight:950;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s}
-button.vote-btn:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 9px 28px rgba(156,96,235,.25)}
-button.vote-btn:disabled{background:#33263f;color:#89799c;cursor:not-allowed;transform:none;box-shadow:none}
-#status-msg{margin-top:15px;font-size:.9rem;font-weight:700}
-.music-player{position:fixed;right:20px;bottom:18px;z-index:50;display:flex;align-items:center;gap:11px;padding:10px 16px;border:1px solid rgba(190,145,255,.35);border-radius:8px;background:rgba(15,9,25,.93);box-shadow:0 10px 35px rgba(0,0,0,.42),0 0 22px rgba(146,86,220,.12);backdrop-filter:blur(16px);cursor:pointer;user-select:none}
-.music-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#9a61e5,#d2b2ff);color:#10091a;font-size:11px;font-weight:950}
-.music-info{font-size:11px;line-height:1.35}.music-info strong{display:block;color:#fff;font-size:12px}.music-info span{color:#a99aba;font-size:10px}
-#admin-panel{display:none;margin-top:35px;padding:26px}.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.admin-top h2{color:#e5d2ff;font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em}.refresh-btn{padding:8px 13px;border:1px solid var(--line);border-radius:6px;background:rgba(166,107,255,.14);color:#fff;cursor:pointer}
-.admin-nom{margin-bottom:22px;padding-bottom:15px;border-bottom:1px solid rgba(190,145,255,.15)}.admin-nom-title{margin-bottom:10px;color:#e5d2ff;font-weight:850}
-.admin-row{margin-bottom:9px}.admin-row-text{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px;color:#d8cbe6;font-size:.85rem}
-.progress-track{height:7px;overflow:hidden;border-radius:9px;background:rgba(255,255,255,.08)}.progress-fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#8e54d4,#d3b2ff)}
-.voters-log{max-height:260px;overflow:auto;margin-top:22px;padding:14px;border:1px solid rgba(190,145,255,.12);border-radius:7px;background:rgba(0,0,0,.25);font-size:.83rem}
-.voter-entry{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);color:#b7a8cb}.voter-entry b{color:white}
-@media(max-width:700px){header{padding:65px 18px 28px}.container{width:min(100% - 24px,1120px)}.king-showcase{padding:25px 15px}.nomination-stage{padding:22px 15px}.candidates-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.candidate-card{padding:9px}.candidate-name{font-size:.92rem}.candidate-desc{font-size:.75rem}.nom-tabs-wrapper{top:7px}.nom-tab{padding:10px 12px;font-size:.72rem}.countdown{margin:5px 12px 30px;padding:22px 13px}.timer-grid{gap:7px}.timer-unit{padding:12px 4px}.timer-caption{font-size:8px;letter-spacing:1px}.music-player{right:10px;bottom:10px;padding:8px 11px}.music-info span{display:none}}
-@media(max-width:380px){.candidates-grid{grid-template-columns:1fr}.avatar-box{aspect-ratio:4/3}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07040d">
+<title>URU: BLAZE '26 | URU AWARDS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{--void:#07040d;--night:#10091b;--panel:#130924;--panel2:#1b1030;--amethyst:#a855f7;--glow:#d8a8ff;--pale:#e9d5ff;--silver:#c7b7d8;--muted:#9889a8;--gold:#c6a66a;--line:rgba(216,168,255,.22);--serif:'Cinzel',Georgia,serif;--body:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--void);color:var(--pale);font-family:var(--body);font-size:19px;min-height:100vh;overflow-x:hidden}
+button,input{font:inherit}button{color:inherit}
+#world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#28113f 0%,#10091b 42%,#07040d 82%);animation:realm 18s ease-in-out infinite alternate}
+#world:before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 20% 35%,rgba(115,47,160,.18),transparent 42%),radial-gradient(ellipse at 80% 65%,rgba(72,25,112,.2),transparent 40%);filter:blur(28px);animation:mist 24s ease-in-out infinite alternate}
+@keyframes realm{0%{filter:hue-rotate(-8deg) brightness(.82)}100%{filter:hue-rotate(12deg) brightness(1.12)}}@keyframes mist{0%{transform:translate(-2%,1%) scale(1)}100%{transform:translate(3%,-2%) scale(1.12)}}
+#sky{position:absolute;inset:0;width:100%;height:100%;opacity:.92}
+.forest{position:absolute;bottom:-2px;left:0;width:100%;height:245px;opacity:.78;filter:drop-shadow(0 -8px 18px rgba(0,0,0,.5))}
+.forest path{fill:#050309}.vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,2,8,.2),transparent 35%,rgba(4,2,8,.2)),radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.5) 100%)}
+main{position:relative;z-index:2;width:min(1180px,calc(100% - 36px));margin:auto;padding:28px 0 100px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:var(--silver);font:10px var(--serif);letter-spacing:.24em;text-transform:uppercase;border-bottom:1px solid var(--line);padding:10px 2px 16px}
+.crest{display:flex;align-items:center;gap:10px}.crest-mark{color:var(--glow);font-size:21px;text-shadow:0 0 16px var(--amethyst)}
+.hero{text-align:center;padding:58px 10px 38px;position:relative}
+.eyebrow{font:11px var(--serif);letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+h1{font:500 clamp(40px,8vw,86px)/1.05 var(--serif);letter-spacing:.035em;margin:18px 0 10px;color:#f2e5ff;text-shadow:0 0 24px rgba(168,85,247,.55),0 3px 0 #301642;cursor:pointer;user-select:none}
+.subtitle{font:500 clamp(16px,2.4vw,22px) var(--serif);letter-spacing:.16em;color:#c9b1df;text-transform:uppercase}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:16px;margin:27px auto 0;color:var(--gold);font-size:17px}.hero-rule:before,.hero-rule:after{content:"";height:1px;width:min(150px,22vw);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.intro{max-width:650px;margin:22px auto 0;color:#b7a8c4;font-size:21px;line-height:1.45}
+.section-kicker{font:10px var(--serif);letter-spacing:.34em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.panel-frame{position:relative;border:1px solid rgba(198,166,106,.36);background:linear-gradient(145deg,rgba(30,15,48,.88),rgba(8,5,14,.94));box-shadow:0 20px 70px rgba(0,0,0,.45),inset 0 0 50px rgba(168,85,247,.055)}
+.panel-frame:before,.panel-frame:after{content:"✧";position:absolute;color:var(--gold);font-size:20px;z-index:2}.panel-frame:before{top:8px;left:12px}.panel-frame:after{bottom:8px;right:12px}
+.king-section{padding:30px 30px 34px;margin:0 0 38px}.king-heading{text-align:center;margin:0 0 8px;font:600 clamp(25px,4vw,39px) var(--serif);letter-spacing:.15em;color:#f1dcff}.king-sub{text-align:center;color:var(--muted);font-style:italic;margin:0 0 24px}
+.candidate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.candidate{position:relative;overflow:hidden;min-width:0;border:1px solid rgba(216,168,255,.2);background:linear-gradient(180deg,rgba(39,22,57,.78),rgba(10,7,16,.96));transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer}
+.candidate:hover{transform:translateY(-5px);border-color:var(--glow);box-shadow:0 12px 32px rgba(125,55,180,.2)}
+.candidate.selected{border-color:#d8a8ff;box-shadow:0 0 0 1px rgba(216,168,255,.35),0 0 28px rgba(168,85,247,.28)}
+.portrait{height:190px;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 40%,rgba(168,85,247,.25),transparent 58%),linear-gradient(145deg,#241334,#0a0710);overflow:hidden}
+.portrait:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 45%,rgba(255,255,255,.035) 46%,transparent 48%),repeating-linear-gradient(90deg,transparent 0 35px,rgba(216,168,255,.035) 36px 37px)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 16%;position:absolute;inset:0}.portrait .sigil{font:54px var(--serif);color:rgba(233,213,255,.72);text-shadow:0 0 22px var(--amethyst)}
+.candidate-info{padding:15px 16px 17px}.candidate-name{font:600 15px var(--serif);letter-spacing:.08em;color:#f1e5ff}.candidate-desc{color:#a99ab7;font-size:17px;line-height:1.25;margin-top:7px;min-height:38px}.choose-mark{display:flex;align-items:center;gap:8px;color:#bfa6d5;font:9px var(--serif);letter-spacing:.18em;text-transform:uppercase;margin-top:13px}.choose-mark:before{content:"";width:12px;height:12px;border:1px solid #8c65a8;border-radius:50%}.selected .choose-mark{color:#e9d5ff}.selected .choose-mark:before{background:var(--amethyst);box-shadow:0 0 12px var(--amethyst);border-color:#e9d5ff}
+.nomination-area{margin-top:38px}.section-title{text-align:center;font:500 27px var(--serif);letter-spacing:.12em;margin:0 0 8px}.section-desc{text-align:center;color:#aa9ab8;font-style:italic;margin:0 auto 22px;max-width:660px}
+.nom-nav-wrap{position:relative;margin:0 0 20px}.nom-nav{display:flex;gap:9px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#70458c transparent;padding:7px 2px 13px;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.nom-nav button{flex:0 0 auto;background:rgba(20,10,31,.85);border:1px solid var(--line);padding:13px 17px;color:#bba9ca;font:10px var(--serif);letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.nom-nav button:hover,.nom-nav button.active{background:rgba(91,42,126,.42);border-color:var(--glow);color:#f0ddff;box-shadow:inset 0 0 18px rgba(168,85,247,.12)}
+.nom-panel{padding:27px 26px 30px;min-height:360px}.nom-panel h3{text-align:center;font:600 clamp(19px,3vw,26px) var(--serif);letter-spacing:.1em;margin:0 0 8px}.nom-panel .description{text-align:center;color:#b4a3c2;max-width:720px;margin:0 auto 24px;line-height:1.35;font-style:italic}
+.vote-area{margin:55px 0 20px;padding:34px 30px}.vote-area h2{text-align:center;font:500 26px var(--serif);letter-spacing:.12em;margin:0 0 10px}.vote-area>p{text-align:center;color:#b3a2c0;margin:0 auto 25px;max-width:650px}
+.form-row{display:flex;gap:12px;max-width:650px;margin:0 auto}.callsign{flex:1;min-width:0;background:rgba(3,2,7,.72);border:1px solid rgba(216,168,255,.35);padding:14px 16px;color:#f2e5ff;outline:none}.callsign:focus{border-color:var(--glow);box-shadow:0 0 0 2px rgba(168,85,247,.15)}.callsign::placeholder{color:#796987}
+.submit-btn,.ornate-btn{border:1px solid #b98bd8;background:linear-gradient(135deg,#65338b,#321747);padding:13px 22px;color:#fff0ff;font:11px var(--serif);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 20px rgba(90,35,130,.2);transition:.2s}.submit-btn:hover,.ornate-btn:hover{filter:brightness(1.2);box-shadow:0 0 24px rgba(168,85,247,.3)}.submit-btn:disabled{opacity:.5;cursor:wait}
+.status{text-align:center;min-height:25px;margin:17px auto 0;color:#d7b7ed;font-size:17px}.status.error{color:#ff9baf}.status.success{color:#b9f3ce}
+.music-toggle{position:fixed;right:20px;bottom:20px;z-index:10;width:44px;height:44px;border-radius:50%;border:1px solid rgba(216,168,255,.45);background:rgba(13,7,21,.88);color:#e9d5ff;cursor:pointer;box-shadow:0 0 20px rgba(168,85,247,.18);font-size:17px}
+.admin{display:none;margin:35px 0;padding:30px;border:1px solid rgba(198,166,106,.5);background:rgba(8,5,14,.96);box-shadow:0 0 50px rgba(168,85,247,.12)}.admin.visible{display:block}.admin h2{font:20px var(--serif);letter-spacing:.12em;text-align:center}.admin-note{text-align:center;color:#a997b7}.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat-card{padding:16px;border:1px solid var(--line);background:rgba(35,18,52,.55)}.stat-title{font:12px var(--serif);letter-spacing:.08em;color:#e6d2f5}.stat-line{display:flex;justify-content:space-between;color:#b9a7c7;font-size:16px;margin:10px 0 6px}.bar{height:7px;background:#2b1a38;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#6b2d94,#d8a8ff);box-shadow:0 0 10px #a855f7}
+.journal{margin-top:25px;overflow-x:auto}.journal table{width:100%;border-collapse:collapse;font-size:16px}.journal th,.journal td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.journal th{font:10px var(--serif);letter-spacing:.1em;color:var(--gold)}.journal td{color:#cbb8d9}.admin-actions{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.footer{text-align:center;color:#776887;font:9px var(--serif);letter-spacing:.2em;text-transform:uppercase;padding:35px 0 10px}
+@media(max-width:760px){main{width:min(100% - 22px,620px);padding-top:12px}.topline{font-size:8px;letter-spacing:.12em}.hero{padding:45px 4px 32px}.king-section{padding:25px 14px}.candidate-grid{grid-template-columns:1fr;gap:12px}.candidate{display:grid;grid-template-columns:112px 1fr;min-height:126px}.portrait{height:100%;min-height:126px}.portrait .sigil{font-size:42px}.candidate-info{padding:13px}.candidate-desc{min-height:0}.nom-panel{padding:24px 14px}.vote-area{padding:27px 15px}.form-row{flex-direction:column}.submit-btn{min-height:48px}.stats-grid{grid-template-columns:1fr}.forest{height:160px}.music-toggle{right:13px;bottom:13px}}
+@media(min-width:761px) and (max-width:980px){.portrait{height:155px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Countdown addition — keeps the original royal design intact */
+.countdown-panel{position:relative;margin:0 auto 28px;max-width:760px;padding:17px 20px 16px;text-align:center;border:1px solid rgba(198,166,106,.42);background:linear-gradient(115deg,rgba(27,14,42,.92),rgba(9,5,16,.94));box-shadow:0 12px 40px rgba(0,0,0,.28),inset 0 0 35px rgba(168,85,247,.08)}
+.countdown-label{font:9px var(--serif);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.countdown-grid{display:flex;justify-content:center;gap:10px}
+.countdown-unit{min-width:76px;padding:8px 10px 7px;border:1px solid rgba(216,168,255,.2);background:rgba(17,9,27,.7)}
+.countdown-unit strong{display:block;font:600 clamp(22px,4vw,31px) var(--serif);color:#f1dcff;text-shadow:0 0 18px rgba(168,85,247,.35);font-variant-numeric:tabular-nums}
+.countdown-unit span{display:block;margin-top:3px;font:8px var(--serif);letter-spacing:.2em;color:#a997b7;text-transform:uppercase}
+.countdown-date{margin-top:11px;color:#b8a5c7;font:9px var(--serif);letter-spacing:.2em}
+.results-panel{display:none;margin:38px 0 22px;padding:30px}
+.results-panel.visible{display:block}
+.results-panel h2{text-align:center;font:500 27px var(--serif);letter-spacing:.12em;margin:0 0 8px}
+.results-panel>p{text-align:center;color:#b3a2c0;margin:0 auto 24px}
+.result-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.result-card{padding:17px;border:1px solid var(--line);background:rgba(35,18,52,.55);text-align:center}
+.result-card h3{font:12px var(--serif);letter-spacing:.08em;color:#e6d2f5;margin:0 0 13px}
+.result-winner{font:600 19px var(--serif);color:#f1dcff}
+.result-votes{margin-top:6px;color:#c6a66a;font:11px var(--serif);letter-spacing:.08em}
+.result-runner{margin-top:9px;color:#a997b7;font-size:14px}
+@media(max-width:760px){.countdown-panel{margin:0 auto 20px;padding:14px 8px}.countdown-grid{gap:5px}.countdown-unit{min-width:0;flex:1;padding:8px 3px}.countdown-unit span{font-size:7px;letter-spacing:.1em}.countdown-date{font-size:8px;letter-spacing:.12em}.results-panel{padding:23px 14px}}
+
 </style>
 </head>
-
-
 <body>
-
-<div class="ambient-bg"></div>
-<canvas id="bg-canvas"></canvas>
-<div class="forest-horizon"></div>
-
-<header>
-    <div class="faction-tag">Фракционная премия URU AWARDS 2026</div>
-    <h1 id="main-title">URU: <span>BLAZE '26</span></h1>
-    <p class="subtitle">Главная церемония года. Отдай голос за лучших бойцов и отряды союза.</p>
-</header>
-
-<section class="countdown" aria-label="Обратный отсчёт до премии">
-<div class="countdown-label">До начала церемонии</div><div class="countdown-title">Время определить лучших</div>
-<div class="timer-grid">
-<div class="timer-unit"><span class="timer-value" id="timer-days">00</span><span class="timer-caption">Дней</span></div>
-<div class="timer-unit"><span class="timer-value" id="timer-hours">00</span><span class="timer-caption">Часов</span></div>
-<div class="timer-unit"><span class="timer-value" id="timer-minutes">00</span><span class="timer-caption">Минут</span></div>
-<div class="timer-unit"><span class="timer-value" id="timer-seconds">00</span><span class="timer-caption">Секунд</span></div></div></section>
-<div class="container">
-    <section class="king-showcase">
-        <div class="king-header">
-            <span class="king-crown">Главная награда вечера</span>
-            <h2>URU KING</h2>
-            <p>Человек, который определил лицо всего союза в этом году. Лидер, за которым идут без лишних слов.</p>
-        </div>
-        <div class="candidates-grid" id="king-grid"></div>
-    </section>
-
-    <div class="nom-tabs-wrapper">
-        <div class="nom-tabs" id="nom-tabs"></div>
-    </div>
-
-    <section class="nomination-stage" id="nomination-stage"></section>
-
-    <section class="submit-section">
-        <h3>Отправка бюллетеня</h3>
-        <p>Впиши свой личный позывной без тега. Голос принимается один раз.</p>
-        <div class="input-group">
-            <input type="text" id="callsign-input" placeholder="Твой позывной..." autocomplete="off">
-            <button class="vote-btn" id="submit-btn">Зафиксировать голос</button>
-        </div>
-        <div id="status-msg"></div>
-    </section>
-
-    <section id="admin-panel">
-        <div class="admin-top">
-            <h2>Система подсчёта голосов</h2>
-            <button class="refresh-btn" id="refresh-admin-btn">Обновить цифры</button>
-        </div>
-        <div id="admin-results">Загрузка данных...</div>
-    </section>
+<div id="world" aria-hidden="true">
+ <canvas id="sky"></canvas>
+ <svg class="forest" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 260V177l18-35 12 35 8-65 14 65 17-43 12 43 9-91 12 91 14-49 12 49 14-77 12 77 15-36 12 36 14-112 13 112 17-51 12 51 13-80 12 80 16-43 13 43 15-125 13 125 16-60 12 60 15-91 12 91 18-43 12 43 15-111 14 111 17-52 12 52 15-79 13 79 16-42 13 42 15-119 13 119 15-56 13 56 14-90 13 90 17-42 12 42 14-108 13 108 17-58 13 58 14-88 13 88 15-39 13 39 16-122 13 122 18-53 12 53 16-80 13 80 16-45 13 45 15-111 13 111 17-51 12 51 15-80 13 80 17-42 12 42 16-115 13 115 17-56 13 56 16-85 13 85 18-46 13 46 15-105 13 105 18-55 13 55 16-83 13 83 17-42 13 42 15-112 13 112 17-52 13 52 17-78 13 78 17-43 13 43 16-116 13 116 18-53 13 53 17-86 13 86 18-43 13 43 16-111 13 111 17-52 13 52 17-82 13 82 17-45 13 45 16-113 13 113 18-50 13 50 18-84 13 84 18-44 13 44 17-110 13 110 18-51 13 51 18-80 13 80 18-44 13 44 17-113 13 113 17-52 13 52 17-80 13 80 18-45 13 45 16-110 13 110 18-54 13 54 18-80 13 80 18-42 13 42 17-110 13 110 18-48 13 48 18-78 13 78 18-42 13 42 17-106 13 106 18-50 13 50 18-78 13 78 18-42 13 42 17-104 13 104 18-48 13 48 18-78 13 78 18-40 13 40 18-103 13 103 18-48 13 48 18-75 13 75 18-40 13 40 18-100 13 100Z"/>
+ </svg>
+ <div class="vignette"></div>
 </div>
+<main>
+ <section class="countdown-panel" id="countdownPanel" aria-label="Обратный отсчёт до окончания голосования">
+  <div class="countdown-label">До закрытия голосования</div>
+  <div class="countdown-grid">
+   <div class="countdown-unit"><strong id="cdDays">000</strong><span>Дней</span></div>
+   <div class="countdown-unit"><strong id="cdHours">00</strong><span>Часов</span></div>
+   <div class="countdown-unit"><strong id="cdMinutes">00</strong><span>Минут</span></div>
+   <div class="countdown-unit"><strong id="cdSeconds">00</strong><span>Секунд</span></div>
+  </div>
+  <div class="countdown-date">ДО 00:00 · 01.01.2027 · МОСКВА (UTC+3)</div>
+ </section>
+ <div class="topline"><div class="crest"><span class="crest-mark">✥</span><span>United Raiders Union</span></div><span>Royal faction ceremony · 2026</span><span>Est. URU</span></div>
+ <header class="hero">
+  <div class="eyebrow">The night of crowns and flame</div>
+  <h1 id="mainTitle">URU: BLAZE '26</h1>
+  <div class="subtitle">Фракционная премия URU AWARDS 2026</div>
+  <div class="hero-rule">✦</div>
+  <p class="intro">Ночь, когда союз чествует тех, кто оставил свой след в его истории. Выбери достойных, отдай им свой голос и помоги определить имена, которые запомнит URU.</p>
+ </header>
 
-<div class="music-player" id="music-toggle" title="Включить или выключить музыку">
-    <div class="music-icon" id="music-icon">▶</div>
-    <div class="music-info">
-        <strong>Clams Casino</strong>
-        <span>I'm God (Фон)</span>
-    </div>
-</div>
+ <section class="king-section panel-frame" aria-labelledby="kingTitle">
+  <div class="section-kicker" style="text-align:center">Главная награда вечера</div>
+  <h2 class="king-heading" id="kingTitle">♛ URU KING ♛</h2>
+  <p class="king-sub">Корона достанется тому, чьё имя звучит громче остальных.</p>
+  <div class="candidate-grid" id="kingCards"></div>
+ </section>
 
-<audio id="bg-audio" loop preload="auto">
-    <source src="music.mp3" type="audio/mpeg">
-</audio>
+ <section class="nomination-area">
+  <div class="section-kicker" style="text-align:center">The royal nominations</div>
+  <h2 class="section-title">ЗАЛ НОМИНАЦИЙ</h2>
+  <p class="section-desc">Переключайся между номинациями и выбирай одного претендента в каждой. Лента прокручивается мышью и свайпом.</p>
+  <div class="nom-nav-wrap"><nav class="nom-nav" id="nomNav" aria-label="Номинации"></nav></div>
+  <section class="nom-panel panel-frame" id="nomPanel" aria-live="polite"></section>
+ </section>
+
+ <section class="vote-area panel-frame" id="voteSection">
+  <div class="section-kicker" style="text-align:center">Seal your choices</div>
+  <h2>ЗАКРЕПИТЬ СВОЙ ВЫБОР</h2>
+  <p>Введи личный позывной без символов Discord-тега. Перед отправкой проверь, что выбрал претендента во всех номинациях.</p>
+  <div class="form-row">
+   <input class="callsign" id="callsign" type="text" maxlength="32" autocomplete="off" placeholder="Твой позывной" aria-label="Личный позывной">
+   <button class="submit-btn" id="submitVote">Отдать голос</button>
+  </div>
+  <div class="status" id="voteStatus" role="status"></div>
+ </section>
+
+ <section class="results-panel panel-frame" id="publicResults" aria-live="polite">
+  <div class="section-kicker" style="text-align:center">The royal verdict</div>
+  <h2>ИТОГИ ГОЛОСОВАНИЯ</h2>
+  <p id="resultsSummary">Подсчитываем голоса союза...</p>
+  <div class="result-list" id="publicResultList"></div>
+ </section>
+ <section class="admin" id="adminPanel">
+  <div class="section-kicker" style="text-align:center">Restricted archive</div>
+  <h2>♜ ПАНЕЛЬ ПРОВЕРКИ ГОЛОСОВ ♜</h2>
+  <p class="admin-note" id="adminSummary">Данные загружены из Firestore.</p>
+  <div class="stats-grid" id="statsGrid"></div>
+  <div class="journal">
+   <h3 style="font:14px var(--serif);letter-spacing:.12em;color:var(--gold)">ЖУРНАЛ ПРОГОЛОСОВАВШИХ</h3>
+   <table><thead><tr><th>ПОЗЫВНОЙ</th><th>ВЫБОР</th><th>ВРЕМЯ</th></tr></thead><tbody id="journalBody"></tbody></table>
+  </div>
+  <div class="admin-actions"><button class="ornate-btn" id="refreshAdmin">Обновить данные</button><button class="ornate-btn" id="closeAdmin">Скрыть панель</button></div>
+ </section>
+ <footer class="footer">✦ United Raiders Union · URU Awards 2026 · For the Union ✦</footer>
+</main>
+<button class="music-toggle" id="musicToggle" aria-label="Выключить звук" title="Mute / Unmute">♫</button>
+<audio id="backgroundMusic" loop preload="none"></audio>
 
 <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyCayjg1rcgtC3jfInQPNTfyClMyIPmEgew",
-        authDomain: "https://firebaseapp.com",
-        projectId: "uru-awards-2026",
-        storageBucket: "uru-awards-2026.firebasestorage.app",
-        messagingSenderId: "916551733087",
-        appId: "1:916551733087:web:6ab37b7db5b7cbf3cc70ea"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    // ==========================================
-    // НАСТРОЙКА НОМИНАЦИЙ И КАНДИДАТОВ
-    // ==========================================
-    const KING_NOMINATION = {
-        id: "uru_king",
-        title: "URU KING",
-        candidates: [
-            { id: "king_1", name: "Кандидат 1", desc: "Главный претендент на корону союза", img: "" },
-            { id: "king_2", name: "Кандидат 2", desc: "Несгибаемый авторитет фракции", img: "" },
-            { id: "king_3", name: "Кандидат 3", desc: "Символ эпохи URU 2026", img: "" }
-        ]
-    };
-
-    const NOMINATIONS = [
-        {
-            id: "active_employee",
-            title: "Active Employee of the Year",
-            desc: "Тот, кто тащил на себе повседневную рутину, закрывал задачи в любое время суток и держал планку актива.",
-            candidates: [
-                { id: "act_1", name: "Номинант 1", desc: "Максимальный онлайн и вклад в дела", img: "" },
-                { id: "act_2", name: "Номинант 2", desc: "Всегда в строю и готов к работе", img: "" },
-                { id: "act_3", name: "Номинант 3", desc: "Образцовая дисциплина весь год", img: "" }
-            ]
-        },
-        {
-            id: "pvp_master",
-            title: "PvP Master of the Year",
-            desc: "Боец с самой холодной головой и точной стрельбой. Человек, которого противники стараются обходить стороной.",
-            candidates: [
-                { id: "pvp_1", name: "Номинант 1", desc: "Мастер дуэлей и командных стычек", img: "" },
-                { id: "pvp_2", name: "Номинант 2", desc: "Лучший стрелок передовой линии", img: "" },
-                { id: "pvp_3", name: "Номинант 3", desc: "Гроза вражеских отрядов", img: "" }
-            ]
-        },
-        {
-            id: "creative_employee",
-            title: "Creative Employee of the Year",
-            desc: "Генератор свежих идей, ивентов, оформления и нестандартных ходов, которые делали жизнь фракции ярче.",
-            candidates: [
-                { id: "cr_1", name: "Номинант 1", desc: "Автор лучших событий и концептов", img: "" },
-                { id: "cr_2", name: "Номинант 2", desc: "Главный по визуалу и атмосфере", img: "" }
-            ]
-        },
-        {
-            id: "squad_of_year",
-            title: "Squad of the Year",
-            desc: "Подразделение с самой крепкой спайкой, сыгранностью и результатами. Здесь выбираем лучший отряд союза.",
-            candidates: [
-                { id: "sq_1", name: "Отряд 1", desc: "Слаженная работа на любых операциях", img: "" },
-                { id: "sq_2", name: "Отряд 2", desc: "Элита и ударная сила фракции", img: "" },
-                { id: "sq_3", name: "Отряд 3", desc: "Непробиваемая оборона и порядок", img: "" }
-            ]
-        },
-        {
-            id: "voice_of_union",
-            title: "Voice of the Union",
-            desc: "Голос, который узнаешь с первой секунды в войсе. Тот, кто задает настроение в каналах и умеет повести за собой.",
-            candidates: [
-                { id: "vc_1", name: "Номинант 1", desc: "Главный координатор и душа компании", img: "" },
-                { id: "vc_2", name: "Номинант 2", desc: "Самый харизматичный спикер союза", img: "" }
-            ]
-        },
-        {
-            id: "meme_lord",
-            title: "Meme Lord",
-            desc: "Поставщик легендарных шуток, локальных мемов и скриншотов, которые разлетаются по всем чатам за секунды.",
-            candidates: [
-                { id: "mm_1", name: "Номинант 1", desc: "Ни дня без нового шедевра в чате", img: "" },
-                { id: "mm_2", name: "Номинант 2", desc: "Король постиронии и смешных моментов", img: "" }
-            ]
-        }
-    ];
-
-    // Пароль для открытия результатов (5 кликов по заголовку URU: BLAZE '26)
-    const ADMIN_PASS = "2026";
-    // ==========================================
-
-
-
-
-    const userChoices = {};
-    let currentTabIndex = 0;
-
-    const kingGrid = document.getElementById("king-grid");
-    KING_NOMINATION.candidates.forEach(cand => {
-        kingGrid.appendChild(createCandidateCard(KING_NOMINATION.id, cand, kingGrid));
-    });
-
-    const tabsContainer = document.getElementById("nom-tabs");
-    const stageContainer = document.getElementById("nomination-stage");
-
-    function renderTabs() {
-        tabsContainer.textContent = "";
-        NOMINATIONS.forEach((nom, idx) => {
-            const btn = document.createElement("button");
-            btn.className = "nom-tab" + (idx === currentTabIndex ? " active" : "");
-            if (userChoices[nom.id]) btn.classList.add("voted-dot");
-            btn.textContent = nom.title;
-            btn.addEventListener("click", () => {
-                currentTabIndex = idx;
-                renderTabs();
-                renderStage();
-            });
-            tabsContainer.appendChild(btn);
-        });
-    }
-
-    function renderStage() {
-        const nom = NOMINATIONS[currentTabIndex];
-        stageContainer.textContent = "";
-
-        const header = document.createElement("div");
-        header.className = "stage-header";
-
-        const title = document.createElement("div");
-        title.className = "stage-title";
-        title.textContent = nom.title;
-
-        const desc = document.createElement("div");
-        desc.className = "stage-desc";
-        desc.textContent = nom.desc;
-
-        header.append(title, desc);
-
-        const grid = document.createElement("div");
-        grid.className = "candidates-grid";
-
-        nom.candidates.forEach(cand => {
-            grid.appendChild(createCandidateCard(nom.id, cand, grid, () => renderTabs()));
-        });
-
-        stageContainer.append(header, grid);
-    }
-
-    function createCandidateCard(nomId, cand, parentGrid, onSelectCallback) {
-        const card = document.createElement("div");
-        card.className = "candidate-card" + (userChoices[nomId] === cand.id ? " selected" : "");
-
-        const avatar = document.createElement("div");
-        avatar.className = "avatar-box";
-        if (cand.img) {
-            const img = document.createElement("img");
-            img.src = cand.img;
-            img.alt = cand.name;
-            avatar.appendChild(img);
-        } else {
-            avatar.textContent = cand.name.slice(0, 2).toUpperCase();
-        }
-
-        const name = document.createElement("div");
-        name.className = "candidate-name";
-        name.textContent = cand.name;
-
-        const desc = document.createElement("div");
-        desc.className = "candidate-desc";
-        desc.textContent = cand.desc;
-
-        card.append(avatar, name, desc);
-
-        card.addEventListener("click", () => {
-            parentGrid.querySelectorAll(".candidate-card").forEach(c => c.classList.remove("selected"));
-            card.classList.add("selected");
-            userChoices[nomId] = cand.id;
-            if (onSelectCallback) onSelectCallback();
-        });
-
-        return card;
-    }
-
-    renderTabs();
-    renderStage();
-
-    const audio = document.getElementById("bg-audio");
-    const musicToggle = document.getElementById("music-toggle");
-    const musicIcon = document.getElementById("music-icon");
-    audio.volume = 0.35;
-    let isPlaying = false;
-
-    function toggleMusic(forcePlay = false) {
-        if (forcePlay && isPlaying) return;
-        if (!isPlaying || forcePlay) {
-            audio.play().then(() => {
-                isPlaying = true;
-                musicIcon.textContent = "||";
-            }).catch(() => {});
-        } else {
-            audio.pause();
-            isPlaying = false;
-            musicIcon.textContent = ">";
-        }
-    }
-
-    musicToggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        toggleMusic(false);
-    });
-
-    document.body.addEventListener("click", () => {
-        if (!isPlaying) toggleMusic(true);
-    }, { once: true });
-
-    const canvas = document.getElementById("bg-canvas");
-    const ctx = canvas.getContext("2d");
-    let width, height;
-
-    function resizeCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    const stars = Array.from({ length: 90 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height * 0.78,
-        r: Math.random() * 1.6 + 0.4,
-        alpha: Math.random(),
-        speed: Math.random() * 0.015 + 0.005
-    }));
-
-    const fireflies = Array.from({ length: 30 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: (Math.random() - 0.5) * 0.55,
-        r: Math.random() * 2.3 + 1.2,
-        phase: Math.random() * Math.PI * 2
-    }));
-
-    const crystals = Array.from({ length: 14 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size: Math.random() * 12 + 7,
-        vy: -(Math.random() * 0.25 + 0.08),
-        angle: Math.random() * Math.PI * 2,
-        vAngle: (Math.random() - 0.5) * 0.01
-    }));
-
-    const comets = [];
-    setInterval(() => {
-        if (Math.random() < 0.7) {
-            comets.push({
-                x: Math.random() * width * 1.2,
-                y: -20,
-                vx: -(Math.random() * 4 + 4),
-                vy: Math.random() * 3 + 2.5,
-                life: 1
-            });
-        }
-    }, 3800);
-
-    function drawCrystal(c) {
-        ctx.save();
-        ctx.translate(c.x, c.y);
-        ctx.rotate(c.angle);
-        ctx.beginPath();
-        ctx.moveTo(0, -c.size);
-        ctx.lineTo(c.size * 0.55, 0);
-        ctx.lineTo(0, c.size);
-        ctx.lineTo(-c.size * 0.55, 0);
-        ctx.closePath();
-
-        const grad = ctx.createLinearGradient(-c.size, -c.size, c.size, c.size);
-        grad.addColorStop(0, "rgba(216, 180, 254, 0.32)");
-        grad.addColorStop(1, "rgba(126, 34, 206, 0.08)");
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.strokeStyle = "rgba(233, 213, 255, 0.45)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
-    }
-
-    function animateBg() {
-        ctx.clearRect(0, 0, width, height);
-
-        stars.forEach(s => {
-            s.alpha += s.speed;
-            const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(243, 232, 255, " + opacity + ")";
-            ctx.fill();
-        });
-
-        for (let i = comets.length - 1; i >= 0; i--) {
-            const cm = comets[i];
-            cm.x += cm.vx;
-            cm.y += cm.vy;
-            cm.life -= 0.012;
-            if (cm.life <= 0 || cm.x < -150 || cm.y > height) {
-                comets.splice(i, 1);
-                continue;
-            }
-            const grad = ctx.createLinearGradient(cm.x, cm.y, cm.x - cm.vx * 12, cm.y - cm.vy * 12);
-            grad.addColorStop(0, "rgba(233, 213, 255, " + cm.life + ")");
-            grad.addColorStop(1, "rgba(168, 85, 247, 0)");
-            ctx.beginPath();
-            ctx.moveTo(cm.x, cm.y);
-            ctx.lineTo(cm.x - cm.vx * 12, cm.y - cm.vy * 12);
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = 2;
-            ctx.stroke();
-        }
-
-        crystals.forEach(c => {
-            c.y += c.vy;
-            c.angle += c.vAngle;
-            if (c.y < -30) {
-                c.y = height + 30;
-                c.x = Math.random() * width;
-            }
-            drawCrystal(c);
-        });
-
-        fireflies.forEach(f => {
-            f.x += f.vx;
-            f.y += f.vy;
-            f.phase += 0.04;
-            if (f.x < 0 || f.x > width) f.vx *= -1;
-            if (f.y < 0 || f.y > height) f.vy *= -1;
-
-            const glow = 0.35 + Math.abs(Math.sin(f.phase)) * 0.65;
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(217, 70, 239, " + glow + ")";
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = "#e879f9";
-            ctx.fill();
-            ctx.shadowBlur = 0;
-        });
-
-        requestAnimationFrame(animateBg);
-    }
-    animateBg();
-
-
-
-      const submitBtn = document.getElementById("submit-btn");
-    const statusMsg = document.getElementById("status-msg");
-    const callsignInput = document.getElementById("callsign-input");
-
-    if (localStorage.getItem("uru_blaze_voted_2026")) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Бюллетень принят";
-        statusMsg.style.color = "#a799c4";
-        statusMsg.textContent = "С этого устройства голос уже был отправлен.";
-    }
-
-    submitBtn.addEventListener("click", async () => {
-        const rawCallsign = callsignInput.value.trim();
-        if (!rawCallsign) {
-            statusMsg.style.color = "#f87171";
-            statusMsg.textContent = "Введи свой личный позывной!";
-            return;
-        }
-
-        if (rawCallsign.includes("#") || rawCallsign.includes("@")) {
-            statusMsg.style.color = "#f87171";
-            statusMsg.textContent = "Вводи только позывной, без Discord-тега!";
-            return;
-        }
-
-        if (Object.keys(userChoices).length === 0) {
-            statusMsg.style.color = "#f87171";
-            statusMsg.textContent = "Выбери хотя бы одного кандидата перед отправкой.";
-            return;
-        }
-
-        const cleanId = rawCallsign.toLowerCase().replace(/[^a-zа-яё0-9_-]/gi, "_");
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Проверка базы...";
-        statusMsg.textContent = "";
-
-        try {
-            const voteRef = doc(db, "votes", cleanId);
-            const existingVote = await getDoc(voteRef);
-
-            if (existingVote.exists()) {
-                statusMsg.style.color = "#f87171";
-                statusMsg.textContent = "Позывной " + rawCallsign + " уже числится в списке проголосовавших!";
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Зафиксировать голос";
-                return;
-            }
-
-            await setDoc(voteRef, {
-                callsign: rawCallsign,
-                choices: userChoices,
-                timestamp: serverTimestamp()
-            });
-
-            localStorage.setItem("uru_blaze_voted_2026", "true");
-            submitBtn.textContent = "Бюллетень принят";
-            statusMsg.style.color = "#4ade80";
-            statusMsg.textContent = "Принято, " + rawCallsign + "! Твои голоса записаны.";
-        } catch (error) {
-            console.error(error);
-            statusMsg.style.color = "#f87171";
-            statusMsg.textContent = "Ошибка соединения с базой данных.";
-            submitBtn.disabled = false;
-            submitBtn.textContent = "Зафиксировать голос";
-        }
-    });
-
-    async function loadAdminStats() {
-        const adminResults = document.getElementById("admin-results");
-        adminResults.textContent = "Сбор данных из базы...";
-
-        const snapshot = await getDocs(collection(db, "votes"));
-        const counts = {};
-        const votersList = [];
-        let totalVoters = 0;
-
-        const nameMap = {};
-        const allNoms = [KING_NOMINATION, ...NOMINATIONS];
-        allNoms.forEach(n => n.candidates.forEach(c => nameMap[c.id] = c.name));
-
-        snapshot.forEach(docSnap => {
-            totalVoters++;
-            const data = docSnap.data();
-            const chosenNames = [];
-
-            if (data.choices) {
-                for (const [nomId, candId] of Object.entries(data.choices)) {
-                    if (!counts[nomId]) counts[nomId] = {};
-                    counts[nomId][candId] = (counts[nomId][candId] || 0) + 1;
-                    chosenNames.push(nameMap[candId] || candId);
-                }
-            }
-            votersList.push({
-                callsign: data.callsign || docSnap.id,
-                picks: chosenNames.join(", ")
-            });
-        });
-
-        adminResults.textContent = "";
-
-        const totalP = document.createElement("p");
-        totalP.style.cssText = "margin-bottom: 18px; color: #fff; font-size: 1rem;";
-        totalP.textContent = "Всего проголосовало участников: " + totalVoters;
-        adminResults.appendChild(totalP);
-
-        allNoms.forEach(nom => {
-            let nomTotal = 0;
-            nom.candidates.forEach(c => {
-                nomTotal += (counts[nom.id] && counts[nom.id][c.id]) || 0;
-            });
-
-            const nomBox = document.createElement("div");
-            nomBox.className = "admin-nom";
-
-            const nomTitle = document.createElement("div");
-            nomTitle.className = "admin-nom-title";
-            nomTitle.textContent = nom.title;
-            nomBox.appendChild(nomTitle);
-
-            nom.candidates.forEach(cand => {
-                const score = (counts[nom.id] && counts[nom.id][cand.id]) || 0;
-                const pct = nomTotal > 0 ? Math.round((score / nomTotal) * 100) : 0;
-
-                const row = document.createElement("div");
-                row.className = "admin-row";
-
-                const rowText = document.createElement("div");
-                rowText.className = "admin-row-text";
-
-                const spanName = document.createElement("span");
-                spanName.textContent = cand.name;
-
-                const spanScore = document.createElement("span");
-                spanScore.textContent = score + " гол. (" + pct + "%)";
-
-                rowText.append(spanName, spanScore);
-
-                const track = document.createElement("div");
-                track.className = "progress-track";
-
-                const fill = document.createElement("div");
-                fill.className = "progress-fill";
-                fill.style.width = pct + "%";
-
-                track.appendChild(fill);
-                row.append(rowText, track);
-                nomBox.appendChild(row);
-            });
-
-            adminResults.appendChild(nomBox);
-        });
-
-        const logBox = document.createElement("div");
-        logBox.className = "voters-log";
-
-        const logTitle = document.createElement("div");
-        logTitle.style.cssText = "color:#e9d5ff; font-weight:700; margin-bottom:8px;";
-        logTitle.textContent = "Журнал позывных (проверка на фейки):";
-        logBox.appendChild(logTitle);
-
-        if (votersList.length === 0) {
-            const emptyDiv = document.createElement("div");
-            emptyDiv.className = "voter-entry";
-            emptyDiv.textContent = "Пока никто не проголосовал.";
-            logBox.appendChild(emptyDiv);
-        } else {
-            votersList.forEach(v => {
-                const entry = document.createElement("div");
-                entry.className = "voter-entry";
-                entry.textContent = v.callsign + ": " + v.picks;
-                logBox.appendChild(entry);
-            });
-        }
-
-        adminResults.appendChild(logBox);
-    }
-
-    let titleClicks = 0;
-    document.getElementById("main-title").addEventListener("click", async () => {
-        titleClicks++;
-        if (titleClicks >= 5) {
-            titleClicks = 0;
-            const pass = prompt("Введите пароль командования для просмотра голосов:");
-            if (pass === ADMIN_PASS) {
-                const adminPanel = document.getElementById("admin-panel");
-                adminPanel.style.display = "block";
-                await loadAdminStats();
-                adminPanel.scrollIntoView({ behavior: "smooth" });
-            } else if (pass !== null) {
-                alert("Неверный пароль.");
-            }
-        }
-    });
-
-    document.getElementById("refresh-admin-btn").addEventListener("click", loadAdminStats);
-
-    const countdownTarget = new Date("2027-01-01T00:00:00+03:00").getTime();
-    function updateCountdown(){const left=Math.max(0,countdownTarget-Date.now());const vals={"timer-days":Math.floor(left/86400000),"timer-hours":Math.floor(left%86400000/3600000),"timer-minutes":Math.floor(left%3600000/60000),"timer-seconds":Math.floor(left%60000/1000)};Object.entries(vals).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0")});if(left===0){const t=document.querySelector(".countdown-title");if(t)t.textContent="Церемония URU: BLAZE '26 началась"}}
-    updateCountdown();setInterval(updateCountdown,1000);
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, doc, setDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCayjg1rcgtC3jfInQPNTfyClMyIPmEgew",
+  authDomain: "uru-awards-2026.firebaseapp.com",
+  projectId: "uru-awards-2026",
+  storageBucket: "uru-awards-2026.firebasestorage.app",
+  messagingSenderId: "916551733087",
+  appId: "1:916551733087:web:6ab37b7db5b7cbf3cc70ea"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// РЕДАКТИРУЙ ИМЕНА, ОПИСАНИЯ И img В ЭТОМ МАССИВЕ.
+// img: "" означает декоративную заглушку с символом номинации.
+const nominations = [
+ {id:"uru_king",title:"URU KING",description:"Главная корона вечера. Здесь выбирают человека, который стал настоящим лицом союза и заслужил признание всей фракции.",symbol:"♛",candidates:[
+  {id:"king_1",name:"Xvazion",description:"Имя и заслуги претендента появятся здесь.",img:""},
+  {id:"king_2",name:"KiraYoshikageST",description:"Имя и заслуги претендента появятся здесь.",img:""},
+  {id:"king_3",name:"maxima1rub",description:"Имя и заслуги претендента появятся здесь.",img:""}
+ ]},
+ {id:"active_employee",title:"Active Employee of the Year",description:"Для тех, кто не пропадает с радаров, всегда включается в дела союза и помогает двигать его вперёд. Эта награда за постоянную отдачу и надёжность.",symbol:"✦",candidates:[
+  {id:"active_1",name:"potrebitel_501",description:"Активность, инициативность и вклад в жизнь союза.",img:""}
+ ]},
+ {id:"pvp_master",title:"PvP Master of the Year",description:"Точность, хладнокровие и умение переломить ход боя. Отмечаем тех, чьё мастерство на поле боя говорит само за себя.",symbol:"⚔",candidates:[
+  {id:"pvp_1",name:"Oleg135237",description:"Сильная игра и уверенность в решающий момент.",img:""},
+  {id:"pvp_2",name:"vladisuslav",description:"Сильная игра и уверенность в решающий момент.",img:""},
+  {id:"pvp_3",name:"N1kit0ss",description:"Сильная игра и уверенность в решающий момент.",img:""}
+ ]},
+ {id:"creative",title:"Creative Employee of the Year",description:"Для тех, кто умеет придумывать необычное, создавать атмосферу и превращать идеи в проекты, которые хочется запомнить.",symbol:"✧",candidates:[
+  {id:"creative_1",name:"Кандидат I",description:"Идеи, проекты и яркий творческий подход.",img:""},
+  {id:"creative_2",name:"Кандидат II",description:"Идеи, проекты и яркий творческий подход.",img:""},
+  {id:"creative_3",name:"Кандидат III",description:"Идеи, проекты и яркий творческий подход.",img:""}
+ ]},
+ {id:"squad",title:"Squad of the Year",description:"Награда для отряда, который действует как единое целое. Слаженность, взаимовыручка и общие победы решают всё.",symbol:"⚜",candidates:[
+  {id:"squad_1",name:"75th Rangers-Regiment",description:"Командная работа и вклад в общие успехи.",img:""},
+  {id:"squad_2",name:"Uroboros",description:"Командная работа и вклад в общие успехи.",img:""},
+  {id:"squad_3",name:"ОСН Granite",description:"Командная работа и вклад в общие успехи.",img:""}
+ ]},
+ {id:"voice",title:"Voice of the Union",description:"Голос, который узнают, слушают и которому рады. Выбираем того, кто создаёт настроение и объединяет людей общением.",symbol:"♬",candidates:[
+  {id:"voice_1",name:"Кандидат I",description:"Харизма, общение и узнаваемый голос.",img:""},
+  {id:"voice_2",name:"Кандидат II",description:"Харизма, общение и узнаваемый голос.",img:""},
+  {id:"voice_3",name:"Кандидат III",description:"Харизма, общение и узнаваемый голос.",img:""}
+ ]},
+ {id:"meme_lord",title:"Meme Lord",description:"За лучшие шутки, меткие реакции и мемы, которые разлетаются по союзу быстрее любых новостей. Без чувства юмора здесь не обойтись.",symbol:"☠",candidates:[
+  {id:"meme_1",name:"Кандидат I",description:"Юмор, мемы и легендарные моменты.",img:""},
+  {id:"meme_2",name:"Кандидат II",description:"Юмор, мемы и легендарные моменты.",img:""},
+  {id:"meme_3",name:"Кандидат III",description:"Юмор, мемы и легендарные моменты.",img:""}
+ ]}
+];
+
+const choices = {};
+let activeNomination = 1;
+const $ = (id) => document.getElementById(id);
+const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const allNominationNames = Object.fromEntries(nominations.map(n => [n.id,n.title]));
+
+function candidateCard(nomination,candidate){
+ const selected = choices[nomination.id] === candidate.id;
+ const image = candidate.img ? `<img src="${escapeHTML(candidate.img)}" alt="${escapeHTML(candidate.name)}" loading="lazy" decoding="async" onerror="this.remove()">` : "";
+ return `<article class="candidate ${selected?"selected":""}" data-nomination="${escapeHTML(nomination.id)}" data-candidate="${escapeHTML(candidate.id)}" tabindex="0" role="button" aria-pressed="${selected}">
+  <div class="portrait">${image}<span class="sigil">${escapeHTML(nomination.symbol)}</span></div>
+  <div class="candidate-info"><div class="candidate-name">${escapeHTML(candidate.name)}</div><div class="candidate-desc">${escapeHTML(candidate.description)}</div><div class="choose-mark">${selected?"Ваш выбор":"Выбрать претендента"}</div></div>
+ </article>`;
+}
+function renderKing(){ $("kingCards").innerHTML = nominations[0].candidates.map(c=>candidateCard(nominations[0],c)).join(""); }
+function renderNav(){
+ $("nomNav").innerHTML = nominations.slice(1).map((n,i)=>`<button type="button" data-index="${i+1}" class="${activeNomination===i+1?"active":""}">${escapeHTML(n.title)}</button>`).join("");
+}
+function renderNomination(){
+ const n = nominations[activeNomination];
+ $("nomPanel").innerHTML = `<h3>${escapeHTML(n.title)}</h3><p class="description">${escapeHTML(n.description)}</p><div class="candidate-grid">${n.candidates.map(c=>candidateCard(n,c)).join("")}</div>`;
+ renderNav();
+}
+function selectCandidate(nominationId,candidateId){
+ choices[nominationId]=candidateId;
+ renderKing();
+ if(activeNomination>0) renderNomination();
+}
+function handleCardClick(event){
+ const card=event.target.closest(".candidate"); if(!card)return;
+ selectCandidate(card.dataset.nomination,card.dataset.candidate);
+}
+$("kingCards").addEventListener("click",handleCardClick);
+$("nomPanel").addEventListener("click",handleCardClick);
+$("kingCards").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".candidate");if(c){e.preventDefault();selectCandidate(c.dataset.nomination,c.dataset.candidate)}}});
+$("nomPanel").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const c=e.target.closest(".candidate");if(c){e.preventDefault();selectCandidate(c.dataset.nomination,c.dataset.candidate)}}});
+$("nomNav").addEventListener("click",e=>{const b=e.target.closest("button[data-index]");if(!b)return;activeNomination=Number(b.dataset.index);renderNomination();});
+renderKing();renderNomination();
+
+// Позывной: запрещаем Discord-разделители и управляющие символы.
+$("callsign").addEventListener("input",e=>{
+ e.target.value=e.target.value.replace(/[#@]/g,"").replace(/[\u0000-\u001F\u007F]/g,"");
+});
+
+const voteStatus=$("voteStatus");
+const VOTING_DEADLINE = Date.UTC(2026, 11, 31, 21, 0, 0); // 01.01.2027 00:00 МСК
+const votingOpen = () => Date.now() < VOTING_DEADLINE;
+async function sha256Hex(value){
+ const bytes=new TextEncoder().encode(value);
+ const digest=await crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+}
+$("submitVote").addEventListener("click",async()=>{
+ const callsign=$("callsign").value.trim().replace(/[#@]/g,"");
+ if(!votingOpen()){voteStatus.textContent="Голосование завершено. Результаты публикуются.";voteStatus.className="status error";await publishResults();return;}
+ if(!callsign){voteStatus.textContent="Сначала введи свой позывной.";voteStatus.className="status error";return;}
+ const missing=nominations.filter(n=>!choices[n.id]);
+ if(missing.length){voteStatus.textContent="Не все номинации заполнены. Осталось выбрать: "+missing.map(n=>n.title).join(", ")+ ".";voteStatus.className="status error";return;}
+ const cleanId=callsign.toLocaleLowerCase("ru-RU").replace(/\s+/g," ").trim();
+ if(cleanId.length<2||cleanId.length>48){voteStatus.textContent="Позывной должен содержать от 2 до 48 символов.";voteStatus.className="status error";return;}
+ const voteId=await sha256Hex(cleanId);
+ const localKey="uru_awards_voted_"+voteId;
+ if(localStorage.getItem(localKey)){voteStatus.textContent="Этот позывной уже голосовал на этом устройстве.";voteStatus.className="status error";return;}
+ const button=$("submitVote");button.disabled=true;button.textContent="Отправка...";
+ try{
+  const savedChoices={};
+  for(const n of nominations){const candidate=n.candidates.find(c=>c.id===choices[n.id]);savedChoices[n.id]={candidateId:candidate.id,candidateName:candidate.name,nomination:n.title};}
+  await setDoc(doc(db,"votes",voteId),{choices:savedChoices,timestamp:serverTimestamp()});
+  localStorage.setItem(localKey,"1");
+  voteStatus.textContent="Твой голос принят. Благодарим за участие в URU AWARDS.";voteStatus.className="status success";
+  $("callsign").value="";
+ }catch(error){
+  console.error("Vote submission failed:",error);
+  voteStatus.textContent=error.code==="permission-denied"?"Этот позывной уже голосовал или голосование закрыто.":"Не удалось отправить голос. Проверь подключение и попробуй ещё раз.";
+  voteStatus.className="status error";
+ }finally{button.disabled=false;button.textContent="Отдать голос";}
+});
+
+function updateCountdown(){
+ const left=Math.max(0,VOTING_DEADLINE-Date.now());
+ const values=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];
+ ["cdDays","cdHours","cdMinutes","cdSeconds"].forEach((id,i)=>$(id).textContent=String(values[i]).padStart(i===0?3:2,"0"));
+ if(left===0){
+  $("countdownPanel").querySelector(".countdown-label").textContent="Голосование завершено";
+  $("countdownPanel").querySelector(".countdown-date").textContent="ИТОГИ ГОЛОСОВАНИЯ · URU BLAZE '26";
+  $("voteSection").style.display="none";
+  publishResults();
+ }
+}
+let resultsPublished=false;
+async function publishResults(){
+ if(resultsPublished||Date.now()<VOTING_DEADLINE)return;
+ resultsPublished=true;
+ $("publicResults").classList.add("visible");
+ $("resultsSummary").textContent="Голосование закрыто. Загружаем окончательные результаты...";
+ $("publicResultList").innerHTML="";
+ try{
+  const snapshot=await getDocs(collection(db,"votes"));
+  const votes=snapshot.docs.map(d=>d.data());
+  const cards=nominations.map(n=>{
+   const counts=Object.fromEntries(n.candidates.map(c=>[c.id,0]));
+   for(const vote of votes){
+    const picked=vote.choices?.[n.id];
+    const candidateId=typeof picked==="string"?picked:picked?.candidateId;
+    if(Object.prototype.hasOwnProperty.call(counts,candidateId))counts[candidateId]++;
+   }
+   const ranked=n.candidates.map(c=>({...c,count:counts[c.id]||0})).sort((a,b)=>b.count-a.count);
+   const max=ranked[0]?.count||0;
+   const winners=ranked.filter(c=>c.count===max&&max>0);
+   const winnerText=winners.length?winners.map(c=>escapeHTML(c.name)).join(" / "):"Нет голосов";
+   const runner=ranked.filter(c=>!winners.includes(c)).map(c=>`${escapeHTML(c.name)} — ${c.count}`).join(" · ");
+   return `<article class="result-card"><h3>${escapeHTML(n.title)}</h3><div class="result-winner">${winnerText}</div><div class="result-votes">${max} ${max===1?"ГОЛОС":"ГОЛОСОВ"}</div>${runner?`<div class="result-runner">${runner}</div>`:""}</article>`;
+  }).join("");
+  $("publicResultList").innerHTML=cards;
+  $("resultsSummary").textContent=`Окончательные итоги опубликованы автоматически. Всего учтено голосов: ${votes.length}.`;
+ }catch(error){
+  console.error("Public results failed:",error);
+  $("resultsSummary").textContent="Срок голосования завершён, но результаты пока недоступны. Проверьте правила доступа Firestore для чтения голосов после 01.01.2027 00:00 МСК.";
+  resultsPublished=false;
+ }
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// Скрытая панель: пять быстрых нажатий по заголовку.
+let titleClicks=0,titleTimer=null;
+$("mainTitle").addEventListener("click",()=>{
+ titleClicks++;clearTimeout(titleTimer);
+ titleTimer=setTimeout(()=>titleClicks=0,1500);
+ if(titleClicks>=5){titleClicks=0;const password=prompt("Введите пароль доступа к архиву:");if(password==="2026")loadAdmin();else if(password!==null)alert("Неверный пароль.");}
+});
+async function loadAdmin(){
+ $("adminPanel").classList.add("visible");
+ $("adminSummary").textContent="Загружаем архив голосов...";
+ try{
+  const snapshot=await getDocs(collection(db,"votes"));
+  const votes=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+  renderAdmin(votes);
+ }catch(error){
+  console.error("Admin load failed:",error);
+  $("adminSummary").textContent="Не удалось загрузить архив. Проверь правила доступа Firestore.";
+  $("statsGrid").innerHTML="";
+  $("journalBody").innerHTML="";
+ }
+}
+function renderAdmin(votes){
+ $("adminSummary").textContent=`Всего принято голосов: ${votes.length}. Данные получены напрямую из Firestore.`;
+ $("statsGrid").innerHTML=nominations.map(n=>{
+  const counts=Object.fromEntries(n.candidates.map(c=>[c.id,0]));
+  for(const vote of votes){const item=vote.choices?.[n.id];const id=typeof item==="string"?item:item?.candidateId;if(id in counts)counts[id]++;}
+  return `<div class="stat-card"><div class="stat-title">${escapeHTML(n.title)}</div>${n.candidates.map(c=>{
+   const count=counts[c.id]||0,pct=votes.length?Math.round(count/votes.length*100):0;
+   return `<div class="stat-line"><span>${escapeHTML(c.name)}</span><strong>${count} · ${pct}%</strong></div><div class="bar"><span style="width:${pct}%"></span></div>`;
+  }).join("")}</div>`;
+ }).join("");
+ $("journalBody").innerHTML=votes.map(v=>{
+  const date=v.timestamp?.toDate?v.timestamp.toDate().toLocaleString("ru-RU"):"";
+  const picked=nominations.map(n=>{const x=v.choices?.[n.id];const name=typeof x==="string"?(n.candidates.find(c=>c.id===x)?.name||x):(x?.candidateName||"Не указано");return `${n.title}: ${name}`;}).join("<br>");
+  return `<tr><td>${escapeHTML(v.callsign||v.id)}</td><td>${picked}</td><td>${escapeHTML(date)}</td></tr>`;
+ }).join("");
+}
+$("refreshAdmin").addEventListener("click",loadAdmin);
+$("closeAdmin").addEventListener("click",()=>$("adminPanel").classList.remove("visible"));
+
+// Музыка: браузер может запретить autoplay до первого жеста пользователя.
+// После первого клика/касания запускаем трек; повторно не ставим его на паузу.
+const music=$("backgroundMusic"),musicButton=$("musicToggle");
+music.volume=.32;
+let musicStarted=false;
+async function startMusic(){
+ if(musicStarted)return;
+ try{await music.play();musicStarted=true;musicButton.textContent=music.muted?"♩":"♫";musicButton.setAttribute("aria-label",music.muted?"Включить звук":"Выключить звук");}
+ catch(error){/* ждём следующего пользовательского жеста */}
+}
+window.addEventListener("load",startMusic,{once:true});
+const firstGesture=()=>{startMusic();window.removeEventListener("pointerdown",firstGesture);window.removeEventListener("keydown",firstGesture);};
+window.addEventListener("pointerdown",firstGesture,{passive:true});
+window.addEventListener("keydown",firstGesture);
+musicButton.addEventListener("click",async()=>{
+ if(!musicStarted)await startMusic();
+ music.muted=!music.muted;
+ musicButton.textContent=music.muted?"♩":"♫";
+ musicButton.setAttribute("aria-label",music.muted?"Включить звук":"Выключить звук");
+ if(!music.paused) return;
+ startMusic();
+});
+
+// Атмосферный canvas: звёзды, кометы, кристаллы и светлячки.
+const canvas=$("sky"),ctx=canvas.getContext("2d");
+let W=0,H=0,dpr=1,stars=[],comets=[],crystals=[],fireflies=[];
+const rand=(a,b)=>Math.random()*(b-a)+a;
+function resizeSky(){
+ dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+ canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);canvas.style.width=W+"px";canvas.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:Math.min(170,Math.floor(W*H/6500))},()=>({x:rand(0,W),y:rand(0,H),r:rand(.4,1.5),a:rand(.2,.85),phase:rand(0,6.28),speed:rand(.5,1.8)}));
+ crystals=Array.from({length:Math.max(5,Math.floor(W/190))},()=>({x:rand(0,W),y:rand(H*.25,H*.95),s:rand(8,23),rot:rand(0,6.28),drift:rand(.15,.5),phase:rand(0,6.28)}));
+ fireflies=Array.from({length:Math.max(12,Math.floor(W/45))},()=>({x:rand(0,W),y:rand(H*.25,H),r:rand(1,2.5),phase:rand(0,6.28),speed:rand(.3,.9),dx:rand(-.3,.3)}));
+}
+window.addEventListener("resize",resizeSky);resizeSky();
+function drawCrystal(c,t){
+ const x=c.x+Math.sin(t*.00035+c.phase)*15,y=c.y+Math.sin(t*.0005+c.phase)*12;
+ ctx.save();ctx.translate(x,y);ctx.rotate(c.rot+Math.sin(t*.0002+c.phase)*.2);
+ ctx.beginPath();ctx.moveTo(0,-c.s);ctx.lineTo(c.s*.55,-c.s*.15);ctx.lineTo(c.s*.35,c.s*.8);ctx.lineTo(0,c.s);ctx.lineTo(-c.s*.45,c.s*.1);ctx.closePath();
+ ctx.fillStyle="rgba(168,85,247,.075)";ctx.strokeStyle="rgba(216,168,255,.32)";ctx.lineWidth=1;ctx.shadowBlur=18;ctx.shadowColor="#a855f7";ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(0,-c.s);ctx.lineTo(0,c.s);ctx.moveTo(0,-c.s);ctx.lineTo(c.s*.55,-c.s*.15);ctx.lineTo(0,c.s);ctx.strokeStyle="rgba(233,213,255,.18)";ctx.stroke();ctx.restore();
+}
+let lastComet=0,lastFrame=0;
+function animateSky(time){
+ const dt=Math.min((time-lastFrame)/16.67||1,2);lastFrame=time;ctx.clearRect(0,0,W,H);
+ for(const s of stars){const twinkle=.45+.55*Math.sin(time*.001*s.speed+s.phase)**2;ctx.globalAlpha=s.a*twinkle;ctx.fillStyle="#f1e5ff";ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;
+ if(time-lastComet>rand(2600,5200)){comets.push({x:rand(W*.15,W*1.05),y:rand(-40,H*.35),vx:rand(-5,-2),vy:rand(3,6),life:0,max:rand(35,65)});lastComet=time;}
+ comets=comets.filter(c=>c.life<c.max);
+ for(const c of comets){c.x+=c.vx*dt;c.y+=c.vy*dt;c.life+=dt;const alpha=1-c.life/c.max;const g=ctx.createLinearGradient(c.x,c.y,c.x-c.vx*9,c.y-c.vy*9);g.addColorStop(0,`rgba(239,213,255,${alpha})`);g.addColorStop(1,"rgba(168,85,247,0)");ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(c.x-c.vx*9,c.y-c.vy*9);ctx.stroke();}
+ for(const c of crystals)drawCrystal(c,time);
+ for(const f of fireflies){f.x+=f.dx*dt+Math.sin(time*.0007+f.phase)*.22;f.y+=Math.cos(time*.0006+f.phase)*.28*dt;if(f.x<0)f.x=W;if(f.x>W)f.x=0;const pulse=.35+.65*(.5+.5*Math.sin(time*.002*f.speed+f.phase));ctx.globalAlpha=pulse*.75;ctx.fillStyle="#d8a8ff";ctx.shadowBlur=13;ctx.shadowColor="#a855f7";ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;ctx.shadowBlur=0;requestAnimationFrame(animateSky);
+}
+requestAnimationFrame(animateSky);
 </script>
 </body>
 </html>
-
-  
-  
